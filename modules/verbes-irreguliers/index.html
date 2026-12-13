@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IrregularMaster 128 — Coach Pédagogique</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <!-- FontAwesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Styles personnalisés pour la carte 3D Flip et les micro-interactions */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Animation douce pour les apparitions */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+    /* Masquer la scrollbar horizontale sur la navigation mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+  <link rel="stylesheet" href="../../assets/revision-theme.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- En-tête & Navigation principale -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dashboard')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-200">
+            <i class="fa-solid fa-brain text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-extrabold text-lg tracking-tight text-slate-900 leading-none">IrregularMaster <span class="text-indigo-600">128</span></h1>
+            <p class="text-[11px] font-medium text-slate-500 mt-0.5">Méthode Cognitive & Leitner</p>
+          </div>
+        </div>
+
+        <!-- Score rapide & Streak dans le header -->
+        <div class="flex items-center gap-3">
+          <div class="hidden sm:flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-700 px-3 py-1.5 rounded-full text-xs font-semibold" title="Verbes maîtrisés (Niveau 3)">
+            <i class="fa-solid fa-trophy text-emerald-500"></i>
+            <span id="header-mastered-count">0 / 128</span> maîtrisés
+          </div>
+          <button onclick="openResetModal()" class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors" title="Réinitialiser ma progression">
+            <i class="fa-solid fa-rotate-left"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barre d'onglets responsive -->
+      <nav class="flex gap-1 overflow-x-auto no-scrollbar py-2 border-t border-slate-100" aria-label="Modes d'apprentissage">
+        <a class="revision-hub-link" href="../../index.html">← Hub</a>
+        <button data-tab="dashboard" onclick="switchTab('dashboard')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-chart-pie"></i> Tableau de bord
+        </button>
+        <button data-tab="flashcards" onclick="switchTab('flashcards')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-layer-group"></i> 1. Cartes Mémoire
+        </button>
+        <button data-tab="training" onclick="switchTab('training')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-keyboard"></i> 2. Rappel Actif
+        </button>
+        <button data-tab="test" onclick="switchTab('test')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-stopwatch"></i> 3. Mode test
+        </button>
+        <button data-tab="context" onclick="switchTab('context')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-bolt"></i> 4. Défi Contexte
+        </button>
+        <button data-tab="memo" onclick="switchTab('memo')" class="tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100">
+          <i class="fa-solid fa-book-open"></i> 5. Fiche & Audio
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Conteneur Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- =====================================================================
+         ONGLET 0 : TABLEAU DE BORD & PÉDAGOGIE
+    ====================================================================== -->
+    <section id="view-dashboard" class="view-section space-y-8 animate-fade-up">
+      <!-- Bannière d'accueil pédagogique -->
+      <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-indigo-100 relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-indigo-100 text-xs font-semibold mb-3 backdrop-blur-sm">
+            <i class="fa-solid fa-lightbulb text-amber-300"></i> Astuce de neurosciences
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">Ne les apprends pas par ordre alphabétique !</h2>
+          <p class="text-indigo-100 text-sm sm:text-base leading-relaxed mb-6">
+            Ton cerveau retient <strong>3× plus vite</strong> lorsqu'il repère des schémas musicaux et visuels. Tes 128 verbes ont été triés en <strong>5 familles logiques</strong> et placés dans une <strong>Boîte de Leitner</strong> : les verbes difficiles reviennent souvent, ceux que tu maîtrises s'espacent.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <button onclick="startSmartSession()" class="bg-white text-indigo-700 hover:bg-indigo-50 font-bold px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm">
+              <i class="fa-solid fa-play"></i> Lancer une session intelligente (10 verbes)
+            </button>
+            <button id="remaining-loop-button" onclick="startRemainingLoop()" class="hidden bg-amber-300 text-amber-950 hover:bg-amber-200 font-bold px-5 py-3 rounded-xl shadow-md transition-all flex items-center gap-2 text-sm">
+              <i class="fa-solid fa-repeat"></i> Boucler les verbes restants (<span id="remaining-loop-count">0</span>)
+            </button>
+            <button onclick="switchTab('flashcards')" class="bg-indigo-500/40 hover:bg-indigo-500/60 text-white border border-white/25 font-semibold px-5 py-3 rounded-xl transition-all flex items-center gap-2 text-sm">
+              <i class="fa-solid fa-layer-group"></i> Explorer par famille
+            </button>
+          </div>
+        </div>
+        <!-- Décoration abstraite -->
+        <div class="hidden lg:block absolute -right-10 -bottom-10 opacity-10 text-[220px] pointer-events-none">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+      </div>
+
+      <!-- Les 4 niveaux de la Boîte de Leitner -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-slate-900">Ta Boîte de Leitner (128 verbes)</h3>
+          <span id="global-percent" class="text-sm font-bold text-indigo-600">0% maîtrisé</span>
+        </div>
+
+        <!-- Barre de progression segmentée -->
+        <div class="w-full h-4 bg-slate-200 rounded-full overflow-hidden flex mb-5 p-0.5 shadow-inner">
+          <div id="bar-lvl-3" class="bg-emerald-500 h-full transition-all duration-500 rounded-l-full" style="width: 0%" title="Maîtrisés"></div>
+          <div id="bar-lvl-2" class="bg-sky-500 h-full transition-all duration-500" style="width: 0%" title="Presque sus"></div>
+          <div id="bar-lvl-1" class="bg-amber-400 h-full transition-all duration-500" style="width: 0%" title="En cours"></div>
+          <div id="bar-lvl-0" class="bg-slate-300 h-full transition-all duration-500 rounded-r-full" style="width: 100%" title="Nouveaux"></div>
+        </div>
+
+        <!-- Cartes des 4 boîtes -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div onclick="goToFilteredFlashcards('level-0')" class="cursor-pointer bg-white p-4 rounded-2xl border border-slate-200 hover:border-slate-400 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-3 h-3 rounded-full bg-slate-400"></span>
+              <span class="text-xs font-semibold text-slate-400">Boîte 0</span>
+            </div>
+            <div id="count-lvl-0" class="text-2xl font-extrabold text-slate-800">128</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">À découvrir / À revoir</div>
+          </div>
+
+          <div onclick="goToFilteredFlashcards('level-1')" class="cursor-pointer bg-white p-4 rounded-2xl border border-amber-200 hover:border-amber-400 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+              <span class="text-xs font-semibold text-amber-600">Boîte 1</span>
+            </div>
+            <div id="count-lvl-1" class="text-2xl font-extrabold text-slate-800">0</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">En cours d'ancrage</div>
+          </div>
+
+          <div onclick="goToFilteredFlashcards('level-2')" class="cursor-pointer bg-white p-4 rounded-2xl border border-sky-200 hover:border-sky-400 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-3 h-3 rounded-full bg-sky-500"></span>
+              <span class="text-xs font-semibold text-sky-600">Boîte 2</span>
+            </div>
+            <div id="count-lvl-2" class="text-2xl font-extrabold text-slate-800">0</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Presque su</div>
+          </div>
+
+          <div onclick="goToFilteredFlashcards('level-3')" class="cursor-pointer bg-white p-4 rounded-2xl border border-emerald-200 hover:border-emerald-400 transition-all shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              <span class="text-xs font-semibold text-emerald-600">Boîte 3</span>
+            </div>
+            <div id="count-lvl-3" class="text-2xl font-extrabold text-emerald-600">0</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Maîtrisé durablement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progression par Famille Logique -->
+      <div>
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Apprendre par Familles Sonores & Logiques</h3>
+        <div id="families-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Généré dynamiquement par JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 1 : CARTES MÉMOIRE INTELLIGENTES (FLASHCARDS 3D)
+    ====================================================================== -->
+    <section id="view-flashcards" class="view-section hidden space-y-6 animate-fade-up">
+      <!-- Contrôles & Filtres -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex-1">
+          <label for="fc-filter" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1">Paquet à réviser</label>
+          <select id="fc-filter" onchange="initFlashcards()" class="w-full sm:w-auto min-w-[260px] bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none">
+            <option value="priority">🎯 À réviser en priorité (Boîtes 0 à 2)</option>
+            <option value="all">📚 Tous les verbes (128)</option>
+            <option value="AAA">🟢 Famille 1 : Les Invariables (A-A-A) — 14</option>
+            <option value="ABB">🔵 Famille 2 : Les Jumeaux (A-B-B) — 62</option>
+            <option value="IAU">🟣 Famille 3 : Schéma musical I - A - U — 7</option>
+            <option value="EN">🟠 Famille 4 : Participe en -EN / -N — 36</option>
+            <option value="ABA">🔴 Famille 5 : Les Caméléons & Spéciaux — 9</option>
+            <option value="level-3">🏆 Verbes déjà maîtrisés (Boîte 3)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-4">
+          <button onclick="shuffleFlashcards()" class="px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-sm font-semibold transition-colors flex items-center gap-2">
+            <i class="fa-solid fa-shuffle"></i> Mélanger
+          </button>
+          <div class="text-right">
+            <span id="fc-counter" class="text-sm font-extrabold text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-xl">1 / 128</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zone de la Carte 3D -->
+      <div id="fc-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4">
+        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-party-horn fa-check-double"></i>
+        </div>
+        <h3 class="text-xl font-bold text-slate-900">Aucun verbe dans ce filtre !</h3>
+        <p class="text-slate-500 text-sm max-w-md mx-auto">Bravo, tu as vidé cette pile ou tous les verbes de cette catégorie sont déjà maîtrisés. Choisis une autre famille ci-dessus.</p>
+      </div>
+
+      <div id="fc-card-container" class="max-w-xl mx-auto">
+        <div class="perspective-1000 w-full h-[410px] sm:h-[430px] cursor-pointer" onclick="flipCard()">
+          <div id="fc-inner" class="relative w-full h-full transform-style-3d">
+            
+            <!-- RECTO DE LA CARTE -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border-2 border-slate-200 shadow-lg p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-front-family" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700">Famille</span>
+                <span id="fc-front-level" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600">Boîte 0</span>
+              </div>
+
+              <div class="text-center my-auto space-y-3">
+                <p class="text-xs font-bold uppercase tracking-widest text-slate-400">Traduire et conjuguer en anglais</p>
+                <h2 id="fc-front-fr" class="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight">...</h2>
+                <p id="fc-front-hint" class="text-xs font-medium text-indigo-600 bg-indigo-50/70 inline-block px-3 py-1.5 rounded-lg mt-2">
+                  Indice schéma...
+                </p>
+              </div>
+
+              <div class="text-center text-slate-400 text-xs font-semibold flex items-center justify-center gap-2 pt-2 border-t border-slate-100">
+                <i class="fa-solid fa-hand-pointer animate-bounce"></i> Clique sur la carte (ou Espace) pour révéler la réponse
+              </div>
+            </div>
+
+            <!-- VERSO DE LA CARTE -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-b from-slate-900 to-indigo-950 text-white rounded-3xl shadow-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-back-fr" class="text-sm font-semibold text-indigo-300 truncate max-w-[65%]">...</span>
+                <button onclick="event.stopPropagation(); speakCurrentCard()" class="flex items-center gap-2 bg-white/15 hover:bg-white/25 active:scale-95 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all" title="Écouter la prononciation anglaise">
+                  <i class="fa-solid fa-volume-high text-amber-300"></i> Écouter
+                </button>
+              </div>
+
+              <!-- Les 3 formes du verbe -->
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 my-auto text-center">
+                <div class="bg-white/10 rounded-2xl p-3 border border-white/10">
+                  <div class="text-[10px] uppercase tracking-wider text-indigo-300 font-bold mb-1">Base verbale</div>
+                  <div id="fc-back-base" class="font-mono text-base sm:text-lg font-bold text-white break-words">...</div>
+                </div>
+                <div class="bg-indigo-500/30 rounded-2xl p-3 border border-indigo-400/30">
+                  <div class="text-[10px] uppercase tracking-wider text-amber-300 font-bold mb-1">Prétérit</div>
+                  <div id="fc-back-pret" class="font-mono text-base sm:text-lg font-bold text-amber-200 break-words">...</div>
+                </div>
+                <div class="bg-emerald-500/25 rounded-2xl p-3 border border-emerald-400/30">
+                  <div class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold mb-1">Part. Passé</div>
+                  <div id="fc-back-pp" class="font-mono text-base sm:text-lg font-bold text-emerald-200 break-words">...</div>
+                </div>
+              </div>
+
+              <!-- Phrase d'exemple en contexte -->
+              <div class="bg-white/5 rounded-2xl p-3.5 border border-white/10 text-left">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-300"><i class="fa-solid fa-quote-left mr-1"></i> En contexte</span>
+                  <button onclick="event.stopPropagation(); speakExample()" class="text-xs text-indigo-300 hover:text-white"><i class="fa-solid fa-volume-low"></i></button>
+                </div>
+                <p id="fc-back-example" class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">...</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Boutons d'auto-évaluation (Leitner) -->
+        <div class="mt-5">
+          <p class="text-center text-xs font-semibold text-slate-500 mb-2.5">Évalue honnêtement ta mémoire pour ajuster la Boîte de Leitner :</p>
+          <div class="grid grid-cols-3 gap-3">
+            <button onclick="rateCard(0)" class="p-3 sm:p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1 active:scale-95">
+              <i class="fa-solid fa-xmark text-base"></i>
+              <span>Je ne savais pas</span>
+              <span class="text-[10px] font-normal opacity-75">→ Boîte 0</span>
+            </button>
+            <button onclick="rateCard(1)" class="p-3 sm:p-3.5 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1 active:scale-95">
+              <i class="fa-solid fa-brain text-base"></i>
+              <span>Hésitant / Dur</span>
+              <span class="text-[10px] font-normal opacity-75">→ Boîte 1</span>
+            </button>
+            <button onclick="rateCard(2)" class="p-3 sm:p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-bold text-xs sm:text-sm transition-all flex flex-col items-center gap-1 active:scale-95">
+              <i class="fa-solid fa-check text-base"></i>
+              <span>Facile !</span>
+              <span class="text-[10px] font-normal opacity-75">→ +1 Boîte</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 2 : ENTRAÎNEMENT ACTIF (ÉCRITURE & RAPPEL ACTIF)
+    ====================================================================== -->
+    <section id="view-training" class="view-section hidden max-w-2xl mx-auto space-y-6 animate-fade-up">
+      <!-- En-tête de session -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <select id="tr-filter" onchange="initTraining()" class="bg-slate-50 border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="smart">🎯 Session Express (10 prioritaires)</option>
+            <option value="AAA">🟢 Famille : Invariables (A-A-A)</option>
+            <option value="ABB">🔵 Famille : Jumeaux (A-B-B)</option>
+            <option value="IAU">🟣 Famille : Schéma I - A - U</option>
+            <option value="EN">🟠 Famille : Participe en -EN / -N</option>
+            <option value="ABA">🔴 Famille : Caméléons & Spéciaux</option>
+            <option value="all">📚 Tous les verbes (aléatoire)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-bold">
+          <span class="text-emerald-600 bg-emerald-50 px-2.5 py-1.5 rounded-lg"><i class="fa-solid fa-fire mr-1"></i> Série : <span id="tr-streak">0</span></span>
+          <span class="text-indigo-600 bg-indigo-50 px-2.5 py-1.5 rounded-lg" id="tr-progress">1 / 10</span>
+          <button type="button" id="tr-stop-loop-btn" onclick="stopRemainingLoop()" class="hidden px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors">
+            Arrêter la boucle
+          </button>
+        </div>
+      </div>
+
+      <!-- Carte d'exercice -->
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span id="tr-family-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 mb-2">Famille</span>
+            <h2 id="tr-question-fr" class="text-2xl sm:text-3xl font-extrabold text-slate-900">...</h2>
+          </div>
+          <button type="button" onclick="toggleTrainingHint()" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+            <i class="fa-regular fa-lightbulb"></i> Indice
+          </button>
+        </div>
+
+        <!-- Indice masquable -->
+        <div id="tr-hint-box" class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-3.5 text-xs sm:text-sm text-amber-900 space-y-1">
+          <div><strong>Base verbale :</strong> <span id="tr-hint-base" class="font-mono font-bold">...</span></div>
+          <div id="tr-hint-rule" class="text-amber-800">...</div>
+        </div>
+
+        <!-- Formulaire de réponse -->
+        <form id="tr-form" onsubmit="handleTrainingSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="in-base" class="block text-xs font-bold text-slate-500 mb-1.5">1. Base verbale (to ...)</label>
+              <input type="text" id="in-base" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: to break" class="w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" />
+            </div>
+            <div>
+              <label for="in-pret" class="block text-xs font-bold text-slate-500 mb-1.5">2. Prétérit</label>
+              <input type="text" id="in-pret" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: broke" class="w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" />
+            </div>
+            <div>
+              <label for="in-pp" class="block text-xs font-bold text-slate-500 mb-1.5">3. Participe Passé</label>
+              <input type="text" id="in-pp" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="ex: broken" class="w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all" />
+            </div>
+          </div>
+
+          <div class="pt-2 flex flex-col sm:flex-row gap-3">
+            <button type="submit" id="tr-submit-btn" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-md shadow-indigo-200 transition-all flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check"></i> Vérifier ma réponse
+            </button>
+            <button type="button" id="tr-next-btn" onclick="nextTrainingQuestion()" class="hidden flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 px-6 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+              Verbe suivant <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </form>
+
+        <!-- Zone de Feedback pédagogique -->
+        <div id="tr-feedback" class="hidden rounded-2xl p-4 sm:p-5 space-y-3 border">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MODE TEST : LES 128 VERBES, CHRONOMÉTRÉS
+    ====================================================================== -->
+    <section id="view-test" class="view-section hidden space-y-6 animate-fade-up">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold">
+              <i class="fa-solid fa-stopwatch"></i> Test complet — 128 verbes
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">À toi de conjuguer !</h2>
+            <p class="text-sm text-slate-600 mt-1">Complète les trois formes anglaises à partir de chaque traduction. Le test ne modifie pas ta progression.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-center bg-slate-50 border border-slate-200 px-4 py-2 rounded-xl">
+              <div class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Temps</div>
+              <div id="test-timer" class="font-mono text-lg font-extrabold text-indigo-700" role="timer">00:00</div>
+            </div>
+            <button type="button" id="test-start-btn" onclick="startVerbTest()" class="px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition-colors">
+              <i class="fa-solid fa-play mr-1"></i> Démarrer
+            </button>
+            <button type="button" id="test-stop-btn" onclick="stopVerbTest()" class="hidden px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold transition-colors">
+              <i class="fa-solid fa-stop mr-1"></i> Arrêter et voir ma note
+            </button>
+          </div>
+        </div>
+        <div id="test-results" class="hidden rounded-2xl border p-5" aria-live="polite"></div>
+      </div>
+
+      <div id="test-list-container" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[760px] text-left text-sm">
+            <thead class="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
+              <tr>
+                <th class="py-3 px-4 w-12">#</th>
+                <th class="py-3 px-4">Verbe en français</th>
+                <th class="py-3 px-4">Base verbale</th>
+                <th class="py-3 px-4">Prétérit</th>
+                <th class="py-3 px-4">Participe passé</th>
+              </tr>
+            </thead>
+            <tbody id="test-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 3 : DÉFI CONTEXTE (QCM RAPIDE EN PHRASES)
+    ====================================================================== -->
+    <section id="view-context" class="view-section hidden max-w-2xl mx-auto space-y-6 animate-fade-up">
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-lg p-6 sm:p-8 space-y-6">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold">
+            <i class="fa-solid fa-bolt mr-1"></i> Mise en situation réelle
+          </span>
+          <span class="text-sm font-extrabold text-slate-600">Score : <span id="ctx-score" class="text-indigo-600">0</span></span>
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Complète la phrase anglaise :</p>
+          <div id="ctx-sentence" class="text-xl sm:text-2xl font-bold text-slate-900 leading-relaxed bg-slate-50 p-5 rounded-2xl border border-slate-200">
+            ...
+          </div>
+          <p id="ctx-translation" class="text-sm text-slate-500 italic pt-1">...</p>
+        </div>
+
+        <!-- 4 choix QCM -->
+        <div id="ctx-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Généré dynamiquement -->
+        </div>
+
+        <!-- Explication post-réponse -->
+        <div id="ctx-explanation" class="hidden p-4 rounded-2xl text-sm space-y-2">
+          <!-- Rempli dynamiquement -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ONGLET 4 : FICHE MÉMO COMPLÈTE & AUDIO (128 VERBES)
+    ====================================================================== -->
+    <section id="view-memo" class="view-section hidden space-y-6 animate-fade-up">
+      <!-- Barre de recherche et filtres -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+          <input type="text" id="memo-search" oninput="renderMemoTable()" placeholder="Rechercher en français ou en anglais (ex: casser, broke, voler...)" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <select id="memo-family-filter" onchange="renderMemoTable()" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="ALL">Toutes les familles (128)</option>
+          <option value="AAA">🟢 Invariables (A-A-A) — 14</option>
+          <option value="ABB">🔵 Jumeaux (A-B-B) — 62</option>
+          <option value="IAU">🟣 Schéma I - A - U — 7</option>
+          <option value="EN">🟠 Participe en -EN / -N — 36</option>
+          <option value="ABA">🔴 Caméléons & Spéciaux — 9</option>
+        </select>
+      </div>
+
+      <!-- Tableau responsive -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Audio</th>
+                <th class="py-3.5 px-4">Base verbale</th>
+                <th class="py-3.5 px-4">Prétérit</th>
+                <th class="py-3.5 px-4">Participe Passé</th>
+                <th class="py-3.5 px-4">Traduction</th>
+                <th class="py-3.5 px-4 hidden sm:table-cell">Famille</th>
+                <th class="py-3.5 px-4 text-right">Niveau</th>
+              </tr>
+            </thead>
+            <tbody id="memo-tbody" class="divide-y divide-slate-100 text-sm">
+              <!-- Rempli dynamiquement -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modale de confirmation de réinitialisation (Remplace confirm()) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4 animate-fade-up">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-xl">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Réinitialiser ta progression ?</h3>
+      <p class="text-sm text-slate-600">Tous les 128 verbes retourneront dans la Boîte 0. Cette action est irréversible.</p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition-colors">Annuler</button>
+        <button onclick="confirmReset()" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm transition-colors">Réinitialiser</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de notification discret -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2.5 pointer-events-none">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toast-msg">Message</span>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. BASE DE DONNÉES COMPLÈTE DES 128 VERBES IRRÉGULIERS (PAGES 19 & 20)
+     * Catégorisée par familles cognitives & phonétiques + exemples contextuels
+     * =========================================================================
+     */
+    const FAMILIES = {
+      AAA: {
+        id: 'AAA',
+        name: 'Les Invariables (A-A-A)',
+        shortName: 'Invariables',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        barColor: 'bg-emerald-500',
+        icon: 'fa-equals',
+        rule: 'Zéro changement ! Les 3 formes sont identiques (souvent des verbes courts finissant par -t ou -d).'
+      },
+      ABB: {
+        id: 'ABB',
+        name: 'Les Jumeaux (A-B-B)',
+        shortName: 'Jumeaux',
+        badgeClass: 'bg-sky-100 text-sky-800',
+        barColor: 'bg-sky-500',
+        icon: 'fa-clone',
+        rule: 'Le Prétérit et le Participe Passé sont strictement identiques ! Retiens-en un, tu as les deux.'
+      },
+      IAU: {
+        id: 'IAU',
+        name: 'Schéma musical I - A - U',
+        shortName: 'I - A - U',
+        badgeClass: 'bg-violet-100 text-violet-800',
+        barColor: 'bg-violet-500',
+        icon: 'fa-music',
+        rule: 'Chante la voyelle : I à la base → A au prétérit → U au participe passé (ex: sing, sang, sung).'
+      },
+      EN: {
+        id: 'EN',
+        name: 'Participe en -EN / -N',
+        shortName: 'Fin en -EN/-N',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        barColor: 'bg-amber-500',
+        icon: 'fa-feather',
+        rule: 'Le participe passé se termine presque toujours par -en ou -n (ex: broken, taken, flown).'
+      },
+      ABA: {
+        id: 'ABA',
+        name: 'Caméléons & Spéciaux',
+        shortName: 'Caméléons',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        barColor: 'bg-rose-500',
+        icon: 'fa-wand-magic-sparkles',
+        rule: 'Soit le participe passé revient à la base (come/came/come), soit ce sont les grands classiques à connaître par cœur.'
+      }
+    };
+
+    // Les 128 verbes exacts issus des pages 19 et 20 (avec ajouts manuscrits : cling, bid, spit)
+    const VERBS_DATA = [
+      // --- FAMILLE 1 : LES INVARIABLES (A-A-A) [14 verbes] ---
+      { id: 1, base: "to bet", pret: "bet", pp: "bet", fr: "parier", fam: "AAA", ex: "I bet ten euros on that match yesterday.", exFr: "J'ai parié dix euros sur ce match hier." },
+      { id: 2, base: "to burst", pret: "burst", pp: "burst", fr: "éclater", fam: "AAA", ex: "The balloon suddenly burst in my hands.", exFr: "Le ballon a soudainement éclaté dans mes mains." },
+      { id: 3, base: "to cast", pret: "cast", pp: "cast", fr: "jeter", fam: "AAA", ex: "The fisherman cast his net into the sea.", exFr: "Le pêcheur a jeté son filet dans la mer." },
+      { id: 4, base: "to cost", pret: "cost", pp: "cost", fr: "coûter", fam: "AAA", ex: "This new phone cost a lot of money.", exFr: "Ce nouveau téléphone a coûté beaucoup d'argent." },
+      { id: 5, base: "to cut", pret: "cut", pp: "cut", fr: "couper", fam: "AAA", ex: "She cut the birthday cake into eight slices.", exFr: "Elle a coupé le gâteau d'anniversaire en huit parts." },
+      { id: 6, base: "to hit", pret: "hit", pp: "hit", fr: "frapper, atteindre", fam: "AAA", ex: "The tennis ball hit the top of the net.", exFr: "La balle de tennis a frappé le haut du filet." },
+      { id: 7, base: "to hurt", pret: "hurt", pp: "hurt", fr: "blesser, faire mal", fam: "AAA", ex: "I fell off my bike and hurt my knee.", exFr: "Je suis tombé de vélo et je me suis fait mal au genou." },
+      { id: 8, base: "to let", pret: "let", pp: "let", fr: "permettre, louer", fam: "AAA", ex: "My parents let me go to the concert.", exFr: "Mes parents m'ont permis d'aller au concert." },
+      { id: 9, base: "to put", pret: "put", pp: "put", fr: "mettre", fam: "AAA", ex: "He put his keys on the kitchen table.", exFr: "Il a mis ses clés sur la table de la cuisine." },
+      { id: 10, base: "to set", pret: "set", pp: "set", fr: "fixer", fam: "AAA", ex: "We set the alarm for six o'clock.", exFr: "Nous avons réglé le réveil pour six heures." },
+      { id: 11, base: "to shut", pret: "shut", pp: "shut", fr: "fermer", fam: "AAA", ex: "Please make sure you have shut the window.", exFr: "Assure-toi d'avoir fermé la fenêtre." },
+      { id: 12, base: "to spread", pret: "spread", pp: "spread", fr: "répandre", fam: "AAA", ex: "The news spread quickly across the town.", exFr: "La nouvelle s'est répandue rapidement dans toute la ville." },
+      { id: 13, base: "to upset", pret: "upset", pp: "upset", fr: "renverser, bouleverser", fam: "AAA", ex: "The sad news really upset her.", exFr: "La triste nouvelle l'a vraiment bouleversée." },
+      { id: 14, base: "to bid", pret: "bid", pp: "bid", fr: "faire une offre", fam: "AAA", ex: "He bid 500 dollars for the vintage painting.", exFr: "Il a fait une offre de 500 dollars pour le tableau ancien." },
+
+      // --- FAMILLE 2 : LES JUMEAUX (A-B-B) [62 verbes] ---
+      { id: 15, base: "to bend", pret: "bent", pp: "bent", fr: "(se) courber, se pencher", fam: "ABB", ex: "He bent down to tie his shoelaces.", exFr: "Il s'est penché pour nouer ses lacets." },
+      { id: 16, base: "to bleed", pret: "bled", pp: "bled", fr: "saigner", fam: "ABB", ex: "His finger bled after he cut it.", exFr: "Son doigt a saigné après qu'il se soit coupé." },
+      { id: 17, base: "to breed", pret: "bred", pp: "bred", fr: "élever (enfants, bétail)", fam: "ABB", ex: "They bred horses on their farm for years.", exFr: "Ils ont élevé des chevaux dans leur ferme pendant des années." },
+      { id: 18, base: "to bring", pret: "brought", pp: "brought", fr: "apporter", fam: "ABB", ex: "She brought homemade cookies to the party.", exFr: "Elle a apporté des cookies maison à la fête." },
+      { id: 19, base: "to build", pret: "built", pp: "built", fr: "construire, bâtir", fam: "ABB", ex: "They built a wooden cabin near the lake.", exFr: "Ils ont construit une cabane en bois près du lac." },
+      { id: 20, base: "to burn", pret: "burnt", pp: "burnt", fr: "brûler", fam: "ABB", ex: "I accidentally burnt the toast this morning.", exFr: "J'ai accidentellement brûlé le pain grillé ce matin." },
+      { id: 21, base: "to buy", pret: "bought", pp: "bought", fr: "acheter", fam: "ABB", ex: "We bought tickets for the cinema.", exFr: "Nous avons acheté des billets pour le cinéma." },
+      { id: 22, base: "to catch", pret: "caught", pp: "caught", fr: "attraper", fam: "ABB", ex: "The goalkeeper caught the ball easily.", exFr: "Le gardien de but a attrapé le ballon facilement." },
+      { id: 23, base: "to creep", pret: "crept", pp: "crept", fr: "ramper", fam: "ABB", ex: "The cat crept silently toward the mouse.", exFr: "Le chat a rampé silencieusement vers la souris." },
+      { id: 24, base: "to deal", pret: "dealt", pp: "dealt", fr: "distribuer, s'occuper de", fam: "ABB", ex: "She has dealt with many difficult clients.", exFr: "Elle s'est occupée de nombreux clients difficiles." },
+      { id: 25, base: "to dig", pret: "dug", pp: "dug", fr: "creuser", fam: "ABB", ex: "The dog dug a deep hole in the garden.", exFr: "Le chien a creusé un trou profond dans le jardin." },
+      { id: 26, base: "to dream", pret: "dreamt", pp: "dreamt", fr: "rêver", fam: "ABB", ex: "Last night I dreamt I could fly.", exFr: "La nuit dernière j'ai rêvé que je pouvais voler." },
+      { id: 27, base: "to feed", pret: "fed", pp: "fed", fr: "nourrir", fam: "ABB", ex: "Have you fed the cat yet?", exFr: "As-tu déjà nourri le chat ?" },
+      { id: 28, base: "to feel", pret: "felt", pp: "felt", fr: "sentir, éprouver", fam: "ABB", ex: "I felt very proud when I passed the exam.", exFr: "Je me suis senti très fier quand j'ai réussi l'examen." },
+      { id: 29, base: "to fight", pret: "fought", pp: "fought", fr: "combattre", fam: "ABB", ex: "The knights fought bravely for their kingdom.", exFr: "Les chevaliers ont combattu bravement pour leur royaume." },
+      { id: 30, base: "to find", pret: "found", pp: "found", fr: "trouver", fam: "ABB", ex: "I finally found my lost wallet!", exFr: "J'ai enfin trouvé mon portefeuille perdu !" },
+      { id: 31, base: "to flee", pret: "fled", pp: "fled", fr: "s'enfuir", fam: "ABB", ex: "The thief fled before the police arrived.", exFr: "Le voleur s'est enfui avant l'arrivée de la police." },
+      { id: 32, base: "to get", pret: "got", pp: "got", fr: "obtenir, devenir", fam: "ABB", ex: "He got a great grade in English.", exFr: "Il a obtenu une excellente note en anglais." },
+      { id: 33, base: "to hang", pret: "hung", pp: "hung", fr: "pendre, accrocher", fam: "ABB", ex: "We hung the painting above the sofa.", exFr: "Nous avons accroché le tableau au-dessus du canapé." },
+      { id: 34, base: "to have", pret: "had", pp: "had", fr: "avoir", fam: "ABB", ex: "We had a wonderful time in London.", exFr: "Nous avons passé un moment merveilleux à Londres." },
+      { id: 35, base: "to hear", pret: "heard", pp: "heard", fr: "entendre", fam: "ABB", ex: "I heard a strange noise outside.", exFr: "J'ai entendu un bruit étrange dehors." },
+      { id: 36, base: "to hold", pret: "held", pp: "held", fr: "tenir", fam: "ABB", ex: "She held the baby gently in her arms.", exFr: "Elle a tenu le bébé doucement dans ses bras." },
+      { id: 37, base: "to keep", pret: "kept", pp: "kept", fr: "garder", fam: "ABB", ex: "He kept all his old letters in a box.", exFr: "Il a gardé toutes ses vieilles lettres dans une boîte." },
+      { id: 38, base: "to kneel", pret: "knelt", pp: "knelt", fr: "s'agenouiller", fam: "ABB", ex: "She knelt down to look under the bed.", exFr: "Elle s'est agenouillée pour regarder sous le lit." },
+      { id: 39, base: "to lay", pret: "laid", pp: "laid", fr: "poser à plat", fam: "ABB", ex: "They laid the new carpet in the living room.", exFr: "Ils ont posé le nouveau tapis dans le salon." },
+      { id: 40, base: "to lead", pret: "led", pp: "led", fr: "mener", fam: "ABB", ex: "The guide led us through the forest.", exFr: "Le guide nous a menés à travers la forêt." },
+      { id: 41, base: "to cling", pret: "clung", pp: "clung", fr: "s'accrocher, se cramponner", fam: "ABB", ex: "The child clung to his mother's hand.", exFr: "L'enfant s'est cramponné à la main de sa mère." },
+      { id: 42, base: "to lean", pret: "leant", pp: "leant", fr: "s'appuyer", fam: "ABB", ex: "He leant against the wall while waiting.", exFr: "Il s'est appuyé contre le mur en attendant." },
+      { id: 43, base: "to leap", pret: "leapt", pp: "leapt", fr: "sauter", fam: "ABB", ex: "The cat leapt over the high fence.", exFr: "Le chat a sauté par-dessus la haute clôture." },
+      { id: 44, base: "to learn", pret: "learnt", pp: "learnt", fr: "apprendre", fam: "ABB", ex: "I have learnt twenty new verbs today!", exFr: "J'ai appris vingt nouveaux verbes aujourd'hui !" },
+      { id: 45, base: "to leave", pret: "left", pp: "left", fr: "laisser, quitter", fam: "ABB", ex: "The train left the station five minutes ago.", exFr: "Le train a quitté la gare il y a cinq minutes." },
+      { id: 46, base: "to lend", pret: "lent", pp: "lent", fr: "prêter", fam: "ABB", ex: "Tom lent me his jacket because it was cold.", exFr: "Tom m'a prêté sa veste parce qu'il faisait froid." },
+      { id: 47, base: "to light", pret: "lit", pp: "lit", fr: "allumer", fam: "ABB", ex: "We lit a campfire to keep warm.", exFr: "Nous avons allumé un feu de camp pour rester au chaud." },
+      { id: 48, base: "to lose", pret: "lost", pp: "lost", fr: "perdre", fam: "ABB", ex: "Our team lost the final match.", exFr: "Notre équipe a perdu le match final." },
+      { id: 49, base: "to make", pret: "made", pp: "made", fr: "faire, fabriquer", fam: "ABB", ex: "My grandmother made a delicious apple pie.", exFr: "Ma grand-mère a fait une délicieuse tarte aux pommes." },
+      { id: 50, base: "to mean", pret: "meant", pp: "meant", fr: "signifier", fam: "ABB", ex: "I didn't understand what that word meant.", exFr: "Je n'ai pas compris ce que ce mot signifiait." },
+      { id: 51, base: "to meet", pret: "met", pp: "met", fr: "(se) rencontrer", fam: "ABB", ex: "We met at the café near the school.", exFr: "Nous nous sommes rencontrés au café près de l'école." },
+      { id: 52, base: "to pay", pret: "paid", pp: "paid", fr: "payer", fam: "ABB", ex: "Dad paid for the restaurant bill.", exFr: "Papa a payé l'addition du restaurant." },
+      { id: 53, base: "to read", pret: "read", pp: "read", fr: "lire", fam: "ABB", ex: "I read three chapters of this book last night.", exFr: "J'ai lu trois chapitres de ce livre hier soir." },
+      { id: 54, base: "to say", pret: "said", pp: "said", fr: "dire", fam: "ABB", ex: "She said she would call us later.", exFr: "Elle a dit qu'elle nous appellerait plus tard." },
+      { id: 55, base: "to seek", pret: "sought", pp: "sought", fr: "chercher", fam: "ABB", ex: "They sought shelter from the heavy rain.", exFr: "Ils ont cherché un abri contre la forte pluie." },
+      { id: 56, base: "to sell", pret: "sold", pp: "sold", fr: "vendre", fam: "ABB", ex: "He sold his old bicycle online.", exFr: "Il a vendu son vieux vélo en ligne." },
+      { id: 57, base: "to send", pret: "sent", pp: "sent", fr: "envoyer", fam: "ABB", ex: "I sent you an email this morning.", exFr: "Je t'ai envoyé un e-mail ce matin." },
+      { id: 58, base: "to shine", pret: "shone", pp: "shone", fr: "briller", fam: "ABB", ex: "The sun shone brightly all afternoon.", exFr: "Le soleil a brillé de mille feux tout l'après-midi." },
+      { id: 59, base: "to shoot", pret: "shot", pp: "shot", fr: "tirer", fam: "ABB", ex: "The player shot the ball straight into the goal.", exFr: "Le joueur a tiré le ballon directement dans le but." },
+      { id: 60, base: "to sit", pret: "sat", pp: "sat", fr: "être assis", fam: "ABB", ex: "We sat in the front row at the theater.", exFr: "Nous étions assis au premier rang au théâtre." },
+      { id: 61, base: "to sleep", pret: "slept", pp: "slept", fr: "dormir", fam: "ABB", ex: "I slept for nine hours last night.", exFr: "J'ai dormi pendant neuf heures la nuit dernière." },
+      { id: 62, base: "to smell", pret: "smelt", pp: "smelt", fr: "sentir (odorat)", fam: "ABB", ex: "The fresh bread smelt amazing.", exFr: "Le pain frais sentait incroyablement bon." },
+      { id: 63, base: "to spell", pret: "spelt", pp: "spelt", fr: "épeler", fam: "ABB", ex: "You spelt that difficult word correctly!", exFr: "Tu as épelé ce mot difficile correctement !" },
+      { id: 64, base: "to spend", pret: "spent", pp: "spent", fr: "dépenser", fam: "ABB", ex: "We spent the whole weekend at the beach.", exFr: "Nous avons passé tout le week-end à la plage." },
+      { id: 65, base: "to stand", pret: "stood", pp: "stood", fr: "être debout", fam: "ABB", ex: "Everyone stood up when the singer arrived.", exFr: "Tout le monde s'est levé quand le chanteur est arrivé." },
+      { id: 66, base: "to stick", pret: "stuck", pp: "stuck", fr: "coller", fam: "ABB", ex: "She stuck a stamp on the envelope.", exFr: "Elle a collé un timbre sur l'enveloppe." },
+      { id: 67, base: "to strike", pret: "struck", pp: "struck", fr: "frapper", fam: "ABB", ex: "Lightning struck the tall tree.", exFr: "La foudre a frappé le grand arbre." },
+      { id: 68, base: "to sweep", pret: "swept", pp: "swept", fr: "balayer", fam: "ABB", ex: "He swept the leaves off the porch.", exFr: "Il a balayé les feuilles du porche." },
+      { id: 69, base: "to swing", pret: "swung", pp: "swung", fr: "se balancer", fam: "ABB", ex: "The monkeys swung from tree to tree.", exFr: "Les singes se sont balancés d'arbre en arbre." },
+      { id: 70, base: "to teach", pret: "taught", pp: "taught", fr: "enseigner", fam: "ABB", ex: "Mr. Brown taught us history last year.", exFr: "M. Brown nous a enseigné l'histoire l'année dernière." },
+      { id: 71, base: "to tell", pret: "told", pp: "told", fr: "dire, raconter", fam: "ABB", ex: "She told me a very funny joke.", exFr: "Elle m'a raconté une blague très drôle." },
+      { id: 72, base: "to think", pret: "thought", pp: "thought", fr: "penser", fam: "ABB", ex: "I thought the movie was brilliant.", exFr: "J'ai pensé que le film était génial." },
+      { id: 73, base: "to understand", pret: "understood", pp: "understood", fr: "comprendre", fam: "ABB", ex: "Everyone understood the teacher's instructions.", exFr: "Tout le monde a compris les consignes du professeur." },
+      { id: 74, base: "to weep", pret: "wept", pp: "wept", fr: "pleurer", fam: "ABB", ex: "She wept with joy when she saw him.", exFr: "Elle a pleuré de joie quand elle l'a vu." },
+      { id: 75, base: "to win", pret: "won", pp: "won", fr: "gagner", fam: "ABB", ex: "France won the World Cup in 2018.", exFr: "La France a gagné la Coupe du monde en 2018." },
+      { id: 76, base: "to spit", pret: "spat", pp: "spat", fr: "cracher", fam: "ABB", ex: "The llama spat at the surprised tourist.", exFr: "Le lama a craché sur le touriste surpris." },
+
+      // --- FAMILLE 3 : SCHÉMA MUSICAL I - A - U [7 verbes] ---
+      { id: 77, base: "to begin", pret: "began", pp: "begun", fr: "commencer", fam: "IAU", ex: "The concert began at eight o'clock sharp.", exFr: "Le concert a commencé à huit heures précises." },
+      { id: 78, base: "to drink", pret: "drank", pp: "drunk", fr: "boire", fam: "IAU", ex: "I drank a large glass of cold water.", exFr: "J'ai bu un grand verre d'eau froide." },
+      { id: 79, base: "to ring", pret: "rang", pp: "rung", fr: "sonner", fam: "IAU", ex: "The school bell rang at noon.", exFr: "La cloche de l'école a sonné à midi." },
+      { id: 80, base: "to sing", pret: "sang", pp: "sung", fr: "chanter", fam: "IAU", ex: "They sang 'Happy Birthday' together.", exFr: "Ils ont chanté 'Joyeux Anniversaire' ensemble." },
+      { id: 81, base: "to sink", pret: "sank", pp: "sunk", fr: "couler", fam: "IAU", ex: "The Titanic sank in April 1912.", exFr: "Le Titanic a coulé en avril 1912." },
+      { id: 82, base: "to spring", pret: "sprang", pp: "sprung", fr: "jaillir, bondir", fam: "IAU", ex: "The dog sprang up when its owner arrived.", exFr: "Le chien a bondi quand son maître est arrivé." },
+      { id: 83, base: "to swim", pret: "swam", pp: "swum", fr: "nager", fam: "IAU", ex: "We swam in the Mediterranean Sea all summer.", exFr: "Nous avons nagé dans la mer Méditerranée tout l'été." },
+
+      // --- FAMILLE 4 : PARTICIPE PASSÉ EN -EN / -N [36 verbes] ---
+      { id: 84, base: "to awake", pret: "awoke", pp: "awoken", fr: "s'éveiller", fam: "EN", ex: "She awoke early to watch the sunrise.", exFr: "Elle s'est réveillée tôt pour regarder le lever du soleil." },
+      { id: 85, base: "to bear", pret: "bore", pp: "borne", fr: "supporter", fam: "EN", ex: "He bore the heavy backpack without complaining.", exFr: "Il a supporté le lourd sac à dos sans se plaindre." },
+      { id: 86, base: "to beat", pret: "beat", pp: "beaten", fr: "battre", fam: "EN", ex: "Our school team has beaten the champions!", exFr: "L'équipe de notre école a battu les champions !" },
+      { id: 87, base: "to bite", pret: "bit", pp: "bitten", fr: "mordre", fam: "EN", ex: "A mosquito bit me on the arm last night.", exFr: "Un moustique m'a mordu au bras hier soir." },
+      { id: 88, base: "to blow", pret: "blew", pp: "blown", fr: "souffler", fam: "EN", ex: "The strong wind blew my hat away.", exFr: "Le vent fort a emporté mon chapeau." },
+      { id: 89, base: "to break", pret: "broke", pp: "broken", fr: "casser", fam: "EN", ex: "Oops! I have broken my favorite mug.", exFr: "Oups ! J'ai cassé ma tasse préférée." },
+      { id: 90, base: "to choose", pret: "chose", pp: "chosen", fr: "choisir", fam: "EN", ex: "She chose the red dress for the party.", exFr: "Elle a choisi la robe rouge pour la fête." },
+      { id: 91, base: "to draw", pret: "drew", pp: "drawn", fr: "dessiner", fam: "EN", ex: "He drew a realistic portrait of his sister.", exFr: "Il a dessiné un portrait réaliste de sa sœur." },
+      { id: 92, base: "to drive", pret: "drove", pp: "driven", fr: "conduire", fam: "EN", ex: "My dad drove us to the airport.", exFr: "Mon père nous a conduits à l'aéroport." },
+      { id: 93, base: "to eat", pret: "ate", pp: "eaten", fr: "manger", fam: "EN", ex: "Who has eaten all the strawberries?", exFr: "Qui a mangé toutes les fraises ?" },
+      { id: 94, base: "to fall", pret: "fell", pp: "fallen", fr: "tomber", fam: "EN", ex: "Many leaves have fallen from the trees.", exFr: "Beaucoup de feuilles sont tombées des arbres." },
+      { id: 95, base: "to fly", pret: "flew", pp: "flown", fr: "voler (en avion)", fam: "EN", ex: "We flew to New York in seven hours.", exFr: "Nous avons volé jusqu'à New York en sept heures." },
+      { id: 96, base: "to forbid", pret: "forbade", pp: "forbidden", fr: "interdire", fam: "EN", ex: "The sign forbade swimming in the river.", exFr: "Le panneau interdisait de nager dans la rivière." },
+      { id: 97, base: "to foresee", pret: "foresaw", pp: "foreseen", fr: "prévoir", fam: "EN", ex: "Nobody foresaw such a huge storm.", exFr: "Personne n'avait prévu une si grosse tempête." },
+      { id: 98, base: "to forget", pret: "forgot", pp: "forgotten", fr: "oublier", fam: "EN", ex: "I have forgotten my password again!", exFr: "J'ai encore oublié mon mot de passe !" },
+      { id: 99, base: "to forgive", pret: "forgave", pp: "forgiven", fr: "pardonner", fam: "EN", ex: "She forgave him for being late.", exFr: "Elle lui a pardonné d'être en retard." },
+      { id: 100, base: "to freeze", pret: "froze", pp: "frozen", fr: "geler", fam: "EN", ex: "The lake froze completely during winter.", exFr: "Le lac a complètement gelé pendant l'hiver." },
+      { id: 101, base: "to give", pret: "gave", pp: "given", fr: "donner", fam: "EN", ex: "My parents gave me a watch for my birthday.", exFr: "Mes parents m'ont donné une montre pour mon anniversaire." },
+      { id: 102, base: "to grow", pret: "grew", pp: "grown", fr: "grandir, faire pousser", fam: "EN", ex: "You have grown so much since last summer!", exFr: "Tu as tellement grandi depuis l'été dernier !" },
+      { id: 103, base: "to hide", pret: "hid", pp: "hidden", fr: "(se) cacher", fam: "EN", ex: "The kids hid behind the big oak tree.", exFr: "Les enfants se sont cachés derrière le grand chêne." },
+      { id: 104, base: "to know", pret: "knew", pp: "known", fr: "savoir, connaître", fam: "EN", ex: "I have known Sarah since primary school.", exFr: "Je connais Sarah depuis l'école primaire." },
+      { id: 105, base: "to lie", pret: "lay", pp: "lain", fr: "être étendu", fam: "EN", ex: "He lay on the grass looking at the clouds.", exFr: "Il s'est étendu sur l'herbe en regardant les nuages." },
+      { id: 106, base: "to ride", pret: "rode", pp: "ridden", fr: "aller à cheval, vélo", fam: "EN", ex: "She rode her bicycle along the canal.", exFr: "Elle a fait du vélo le long du canal." },
+      { id: 107, base: "to rise", pret: "rose", pp: "risen", fr: "s'élever, se lever", fam: "EN", ex: "The sun rose at six this morning.", exFr: "Le soleil s'est levé à six heures ce matin." },
+      { id: 108, base: "to see", pret: "saw", pp: "seen", fr: "voir", fam: "EN", ex: "Have you ever seen a shooting star?", exFr: "As-tu déjà vu une étoile filante ?" },
+      { id: 109, base: "to shake", pret: "shook", pp: "shaken", fr: "secouer", fam: "EN", ex: "They shook hands at the end of the meeting.", exFr: "Ils se sont serré la main à la fin de la réunion." },
+      { id: 110, base: "to show", pret: "showed", pp: "shown", fr: "montrer", fam: "EN", ex: "He showed us photos from his trip to Japan.", exFr: "Il nous a montré des photos de son voyage au Japon." },
+      { id: 111, base: "to speak", pret: "spoke", pp: "spoken", fr: "parler", fam: "EN", ex: "She spoke English fluently with the tourists.", exFr: "Elle a parlé anglais couramment avec les touristes." },
+      { id: 112, base: "to steal", pret: "stole", pp: "stolen", fr: "voler, dérober", fam: "EN", ex: "Someone has stolen my bike!", exFr: "Quelqu'un a volé mon vélo !" },
+      { id: 113, base: "to swear", pret: "swore", pp: "sworn", fr: "jurer", fam: "EN", ex: "He swore he would always tell the truth.", exFr: "Il a juré qu'il dirait toujours la vérité." },
+      { id: 114, base: "to take", pret: "took", pp: "taken", fr: "prendre", fam: "EN", ex: "I took the bus because it was raining.", exFr: "J'ai pris le bus parce qu'il pleuvait." },
+      { id: 115, base: "to tear", pret: "tore", pp: "torn", fr: "déchirer", fam: "EN", ex: "I accidentally tore a page in my notebook.", exFr: "J'ai accidentellement déchiré une page de mon cahier." },
+      { id: 116, base: "to throw", pret: "threw", pp: "thrown", fr: "jeter", fam: "EN", ex: "He threw the paper ball into the bin.", exFr: "Il a jeté la boule de papier dans la poubelle." },
+      { id: 117, base: "to wake (up)", pret: "woke (up)", pp: "woken (up)", fr: "se réveiller", fam: "EN", ex: "I woke up at seven o'clock this morning.", exFr: "Je me suis réveillé à sept heures ce matin." },
+      { id: 118, base: "to wear", pret: "wore", pp: "worn", fr: "porter (des vêtements)", fam: "EN", ex: "She wore a warm coat in the snow.", exFr: "Elle portait un manteau chaud dans la neige." },
+      { id: 119, base: "to write", pret: "wrote", pp: "written", fr: "écrire", fam: "EN", ex: "Shakespeare wrote many famous plays.", exFr: "Shakespeare a écrit de nombreuses pièces célèbres." },
+
+      // --- FAMILLE 5 : CAMÉLÉONS & SPÉCIAUX [9 verbes] ---
+      { id: 120, base: "to be", pret: "was / were", pp: "been", fr: "être", fam: "ABA", ex: "Yesterday was sunny, and we were very happy.", exFr: "Hier il faisait beau, et nous étions très heureux." },
+      { id: 121, base: "to become", pret: "became", pp: "become", fr: "devenir", fam: "ABA", ex: "She studied hard and became a doctor.", exFr: "Elle a beaucoup étudié et est devenue médecin." },
+      { id: 122, base: "to come", pret: "came", pp: "come", fr: "venir", fam: "ABA", ex: "My cousins came to visit us last weekend.", exFr: "Mes cousins sont venus nous rendre visite le week-end dernier." },
+      { id: 123, base: "to do", pret: "did", pp: "done", fr: "faire", fam: "ABA", ex: "I have already done all my homework.", exFr: "J'ai déjà fait tous mes devoirs." },
+      { id: 124, base: "to go", pret: "went", pp: "gone", fr: "aller", fam: "ABA", ex: "Last summer we went to Spain.", exFr: "L'été dernier nous sommes allés en Espagne." },
+      { id: 125, base: "to overcome", pret: "overcame", pp: "overcome", fr: "surmonter, vaincre", fam: "ABA", ex: "He finally overcame his fear of heights.", exFr: "Il a finalement surmonté sa peur du vide." },
+      { id: 126, base: "to run", pret: "ran", pp: "run", fr: "courir", fam: "ABA", ex: "She ran five kilometers in twenty minutes.", exFr: "Elle a couru cinq kilomètres en vingt minutes." },
+      { id: 127, base: "to undergo", pret: "underwent", pp: "undergone", fr: "subir", fam: "ABA", ex: "The stadium underwent major renovations.", exFr: "Le stade a subi d'importantes rénovations." },
+      { id: 128, base: "to undo", pret: "undid", pp: "undone", fr: "défaire", fam: "ABA", ex: "The toddler quickly undid his shoelaces.", exFr: "Le tout-petit a rapidement défait ses lacets." }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. GESTION DE L'ÉTAT & DU STOCKAGE LOCAL (BOÎTE DE LEITNER)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'irregular_master_128_progress_v1';
+    let progressMap = {}; // { [verbId]: 0 | 1 | 2 | 3 }
+
+    // Charger la progression depuis localStorage
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          progressMap = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn("Impossible de lire localStorage:", e);
+      }
+      // S'assurer que chaque verbe a un niveau entre 0 et 3
+      VERBS_DATA.forEach(v => {
+        if (typeof progressMap[v.id] !== 'number') {
+          progressMap[v.id] = 0;
+        }
+      });
+    }
+
+    // Sauvegarder la progression
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progressMap));
+      } catch (e) {
+        console.warn("Impossible de sauvegarder dans localStorage:", e);
+      }
+      updateDashboardUI();
+    }
+
+    function getVerbLevel(id) {
+      return progressMap[id] || 0;
+    }
+
+    function setVerbLevel(id, newLevel) {
+      progressMap[id] = Math.max(0, Math.min(3, newLevel));
+      saveProgress();
+    }
+
+    function getRemainingVerbs() {
+      return VERBS_DATA.filter(v => getVerbLevel(v.id) < 3);
+    }
+
+    /**
+     * =========================================================================
+     * 3. SYNTHÈSE VOCALE (ANCRAGE AUDITIF NATIF EN ANGLAIS)
+     * =========================================================================
+     */
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast("La synthèse vocale n'est pas supportée sur ce navigateur.", "warning");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      // Nettoyer le texte pour une prononciation naturelle (ex: "was / were" -> "was, were")
+      const cleanText = text.replace(/\//g, ', ').replace(/\(up\)/g, 'up');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.88; // Légèrement ralenti pour bien entendre les terminaisons
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function speakVerb(verb) {
+      const baseClean = verb.base.replace(/^to\s+/i, '');
+      speakText(`${baseClean}... ${verb.pret}... ${verb.pp}`);
+    }
+
+    /**
+     * =========================================================================
+     * 4. NAVIGATION ENTRE LES ONGLETS & UI GLOBALE
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      // Masquer toutes les vues
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      // Afficher la vue demandée
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Mettre à jour le style des boutons de navigation
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm";
+        } else {
+          btn.className = "tab-btn flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all text-slate-600 hover:bg-slate-100";
+        }
+      });
+
+      // Initialiser le contenu spécifique de l'onglet
+      if (tabName === 'dashboard') updateDashboardUI();
+      if (tabName === 'flashcards') initFlashcards();
+      if (tabName === 'training') initTraining();
+      if (tabName === 'test') updateTestTimer();
+      if (tabName === 'context') nextContextQuestion();
+      if (tabName === 'memo') renderMemoTable();
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const label = document.getElementById('toast-msg');
+
+      label.textContent = msg;
+      if (type === 'success') icon.className = "fa-solid fa-circle-check text-emerald-400";
+      else if (type === 'warning') icon.className = "fa-solid fa-circle-exclamation text-amber-400";
+      else icon.className = "fa-solid fa-circle-info text-indigo-400";
+
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    /**
+     * =========================================================================
+     * 5. TABLEAU DE BORD & STATISTIQUES LEITNER
+     * =========================================================================
+     */
+    function updateDashboardUI() {
+      const counts = [0, 0, 0, 0];
+      VERBS_DATA.forEach(v => {
+        counts[getVerbLevel(v.id)]++;
+      });
+
+      const total = VERBS_DATA.length;
+      const remainingButton = document.getElementById('remaining-loop-button');
+      const remainingCount = counts[0] + counts[1] + counts[2];
+      document.getElementById('remaining-loop-count').textContent = remainingCount;
+      remainingButton.classList.toggle('hidden', remainingCount === 0 || remainingCount > 15);
+      document.getElementById('header-mastered-count').textContent = `${counts[3]} / ${total}`;
+      document.getElementById('global-percent').textContent = `${Math.round((counts[3] / total) * 100)}% maîtrisé`;
+
+      for (let i = 0; i <= 3; i++) {
+        document.getElementById(`count-lvl-${i}`).textContent = counts[i];
+        document.getElementById(`bar-lvl-${i}`).style.width = `${(counts[i] / total) * 100}%`;
+      }
+
+      // Générer les cartes des 5 familles
+      const grid = document.getElementById('families-grid');
+      grid.innerHTML = '';
+
+      Object.values(FAMILIES).forEach(fam => {
+        const famVerbs = VERBS_DATA.filter(v => v.fam === fam.id);
+        const mastered = famVerbs.filter(v => getVerbLevel(v.id) === 3).length;
+        const pct = Math.round((mastered / famVerbs.length) * 100);
+
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md hover:border-indigo-300 transition-all flex flex-col justify-between gap-4";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${fam.badgeClass}">
+                <i class="fa-solid ${fam.icon} mr-1"></i> ${famVerbs.length} verbes
+              </span>
+              <span class="text-xs font-bold text-slate-500">${mastered}/${famVerbs.length} (${pct}%)</span>
+            </div>
+            <h4 class="font-bold text-base text-slate-900 mb-1">${fam.name}</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">${fam.rule}</p>
+          </div>
+          <div class="space-y-3">
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${fam.barColor} h-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="goToFilteredFlashcards('${fam.id}')" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-700 text-xs font-bold transition-colors">
+                <i class="fa-solid fa-layer-group mr-1"></i> Cartes
+              </button>
+              <button onclick="goToFilteredTraining('${fam.id}')" class="flex-1 py-2 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-600 hover:text-white text-indigo-700 text-xs font-bold transition-colors">
+                <i class="fa-solid fa-keyboard mr-1"></i> Écrire
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function goToFilteredFlashcards(filterVal) {
+      switchTab('flashcards');
+      const select = document.getElementById('fc-filter');
+      select.value = filterVal;
+      initFlashcards();
+    }
+
+    function goToFilteredTraining(filterVal) {
+      switchTab('training');
+      const select = document.getElementById('tr-filter');
+      select.value = filterVal;
+      initTraining();
+    }
+
+    function startSmartSession() {
+      goToFilteredTraining('smart');
+    }
+
+    function startRemainingLoop() {
+      const remaining = getRemainingVerbs();
+      if (remaining.length === 0 || remaining.length > 15) {
+        showToast("La boucle est disponible lorsqu'il reste entre 1 et 15 verbes à maîtriser.", "warning");
+        return;
+      }
+
+      trLoopActive = true;
+      document.getElementById('tr-filter').value = 'smart';
+      switchTab('training');
+    }
+
+    // Modale de réinitialisation
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+    function confirmReset() {
+      VERBS_DATA.forEach(v => progressMap[v.id] = 0);
+      saveProgress();
+      closeResetModal();
+      showToast("Progression remise à zéro !", "info");
+      if (!document.getElementById('view-flashcards').classList.contains('hidden')) initFlashcards();
+      if (!document.getElementById('view-memo').classList.contains('hidden')) renderMemoTable();
+    }
+
+    /**
+     * =========================================================================
+     * 6. MODE 1 : CARTES MÉMOIRE 3D (FLASHCARDS + BOÎTE DE LEITNER)
+     * =========================================================================
+     */
+    let fcDeck = [];
+    let fcIndex = 0;
+    let isCardFlipped = false;
+
+    function initFlashcards() {
+      const filter = document.getElementById('fc-filter').value;
+      if (filter === 'all') {
+        fcDeck = [...VERBS_DATA];
+      } else if (filter === 'priority') {
+        // Priorité aux niveaux 0, 1, 2 (triés par niveau croissant)
+        fcDeck = VERBS_DATA.filter(v => getVerbLevel(v.id) < 3)
+          .sort((a, b) => getVerbLevel(a.id) - getVerbLevel(b.id));
+      } else if (filter.startsWith('level-')) {
+        const lvl = parseInt(filter.split('-')[1], 10);
+        fcDeck = VERBS_DATA.filter(v => getVerbLevel(v.id) === lvl);
+      } else {
+        fcDeck = VERBS_DATA.filter(v => v.fam === filter);
+      }
+
+      fcIndex = 0;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderFlashcard();
+      showToast("Paquet mélangé !");
+    }
+
+    function renderFlashcard() {
+      const emptyBox = document.getElementById('fc-empty-state');
+      const cardContainer = document.getElementById('fc-card-container');
+      const counter = document.getElementById('fc-counter');
+
+      if (fcDeck.length === 0) {
+        emptyBox.classList.remove('hidden');
+        cardContainer.classList.add('hidden');
+        counter.textContent = "0 / 0";
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+      cardContainer.classList.remove('hidden');
+
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      const verb = fcDeck[fcIndex];
+      const fam = FAMILIES[verb.fam];
+      const lvl = getVerbLevel(verb.id);
+
+      // Remettre la carte côté recto sans flash visuel
+      isCardFlipped = false;
+      document.getElementById('fc-inner').classList.remove('rotate-y-180');
+
+      counter.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+
+      // Recto
+      const famBadge = document.getElementById('fc-front-family');
+      famBadge.textContent = fam.name;
+      famBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${fam.badgeClass}`;
+
+      document.getElementById('fc-front-level').textContent = `Boîte ${lvl} / 3`;
+      document.getElementById('fc-front-fr').textContent = verb.fr;
+      document.getElementById('fc-front-hint').textContent = `Indice : ${fam.shortName}`;
+
+      // Verso
+      document.getElementById('fc-back-fr').textContent = verb.fr;
+      document.getElementById('fc-back-base').textContent = verb.base;
+      document.getElementById('fc-back-pret').textContent = verb.pret;
+      document.getElementById('fc-back-pp').textContent = verb.pp;
+      document.getElementById('fc-back-example').textContent = `"${verb.ex}"`;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      isCardFlipped = !isCardFlipped;
+      const inner = document.getElementById('fc-inner');
+      if (isCardFlipped) {
+        inner.classList.add('rotate-y-180');
+        speakVerb(fcDeck[fcIndex]);
+      } else {
+        inner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function speakCurrentCard() {
+      if (fcDeck.length > 0) speakVerb(fcDeck[fcIndex]);
+    }
+
+    function speakExample() {
+      if (fcDeck.length > 0) speakText(fcDeck[fcIndex].ex);
+    }
+
+    function rateCard(action) {
+      if (fcDeck.length === 0) return;
+      const verb = fcDeck[fcIndex];
+      const currentLvl = getVerbLevel(verb.id);
+
+      if (action === 0) {
+        setVerbLevel(verb.id, 0);
+        showToast("Replacé en Boîte 0 pour révision rapide", "warning");
+      } else if (action === 1) {
+        setVerbLevel(verb.id, 1);
+        showToast("Placé en Boîte 1 (En cours)", "info");
+      } else if (action === 2) {
+        const nextLvl = Math.min(3, currentLvl + 1);
+        setVerbLevel(verb.id, nextLvl);
+        showToast(nextLvl === 3 ? "Bravo ! Verbe maîtrisé (Boîte 3) !" : `Super ! Monté en Boîte ${nextLvl}`, "success");
+      }
+
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    // Raccourci clavier Espace pour retourner la carte
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !document.getElementById('view-flashcards').classList.contains('hidden')) {
+        if (document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'BUTTON') {
+          e.preventDefault();
+          flipCard();
+        }
+      }
+    });
+
+    /**
+     * =========================================================================
+     * 7. MODE 2 : RAPPEL ACTIF (ÉCRITURE AVEC TOLÉRANCE INTELLIGENTE)
+     * =========================================================================
+     */
+    let trQueue = [];
+    let trIdx = 0;
+    let trStreak = 0;
+    let trAnswered = false;
+    let trLoopActive = false;
+
+    function initTraining() {
+      const filter = document.getElementById('tr-filter').value;
+      let pool = [];
+
+      if (trLoopActive) {
+        pool = getRemainingVerbs().sort(() => Math.random() - 0.5);
+      } else if (filter === 'smart') {
+        // Sélectionne jusqu'à 10 verbes parmi les moins maîtrisés
+        const nonMastered = VERBS_DATA.filter(v => getVerbLevel(v.id) < 3);
+        const source = nonMastered.length >= 10 ? nonMastered : VERBS_DATA;
+        pool = [...source].sort(() => Math.random() - 0.5).slice(0, 10);
+      } else if (filter === 'all') {
+        pool = [...VERBS_DATA].sort(() => Math.random() - 0.5);
+      } else {
+        pool = VERBS_DATA.filter(v => v.fam === filter).sort(() => Math.random() - 0.5);
+      }
+
+      trQueue = pool;
+      trIdx = 0;
+      document.getElementById('tr-filter').disabled = trLoopActive;
+      document.getElementById('tr-stop-loop-btn').classList.toggle('hidden', !trLoopActive);
+      loadTrainingQuestion();
+    }
+
+    function loadTrainingQuestion() {
+      trAnswered = false;
+      const verb = trQueue[trIdx];
+      const fam = FAMILIES[verb.fam];
+
+      document.getElementById('tr-progress').textContent = `${trIdx + 1} / ${trQueue.length}`;
+      const badge = document.getElementById('tr-family-badge');
+      badge.textContent = fam.name;
+      badge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 ${fam.badgeClass}`;
+
+      document.getElementById('tr-question-fr').textContent = verb.fr;
+      document.getElementById('tr-hint-base').textContent = verb.base;
+      document.getElementById('tr-hint-rule').textContent = fam.rule;
+      document.getElementById('tr-hint-box').classList.add('hidden');
+
+      const inBase = document.getElementById('in-base');
+      const inPret = document.getElementById('in-pret');
+      const inPp = document.getElementById('in-pp');
+
+      [inBase, inPret, inPp].forEach(inp => {
+        inp.value = '';
+        inp.disabled = false;
+        inp.className = "w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition-all";
+      });
+
+      document.getElementById('tr-feedback').classList.add('hidden');
+      document.getElementById('tr-submit-btn').classList.remove('hidden');
+      document.getElementById('tr-next-btn').classList.add('hidden');
+
+      inBase.focus();
+    }
+
+    function toggleTrainingHint() {
+      document.getElementById('tr-hint-box').classList.toggle('hidden');
+    }
+
+    // Normalisation souple pour éviter la frustration des espaces ou parenthèses
+    function normalizeAnswer(str, type) {
+      let s = str.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (type === 'base') {
+        // Accepte avec ou sans "to " devant, et avec ou sans "(up)"
+        s = s.replace(/^to\s+/, '').replace(/\(up\)/g, 'up').trim();
+      } else {
+        // Pour was / were : accepte "was/were", "was / were", "was were"
+        s = s.replace(/\s*\/\s*/g, '/').replace(/\(up\)/g, 'up').trim();
+      }
+      return s;
+    }
+
+    function checkFieldMatch(userVal, expectedVal, type) {
+      const u = normalizeAnswer(userVal, type);
+      const e = normalizeAnswer(expectedVal, type);
+      if (u === e) return true;
+      // Tolérance supplémentaire pour "wake (up)" -> accepter "wake" ou "wake up"
+      if (e === 'wake up' && (u === 'wake' || u === 'wake up')) return true;
+      if (e === 'woke up' && (u === 'woke' || u === 'woke up')) return true;
+      if (e === 'woken up' && (u === 'woken' || u === 'woken up')) return true;
+      // Tolérance pour "was / were" -> accepter "was/were" ou "was were"
+      if (e === 'was/were' && (u === 'was/were' || u === 'was were')) return true;
+      return false;
+    }
+
+    function handleTrainingSubmit(e) {
+      e.preventDefault();
+      if (trAnswered) {
+        nextTrainingQuestion();
+        return;
+      }
+
+      const verb = trQueue[trIdx];
+      const fam = FAMILIES[verb.fam];
+      const inBase = document.getElementById('in-base');
+      const inPret = document.getElementById('in-pret');
+      const inPp = document.getElementById('in-pp');
+
+      const okBase = checkFieldMatch(inBase.value, verb.base, 'base');
+      const okPret = checkFieldMatch(inPret.value, verb.pret, 'pret');
+      const okPp = checkFieldMatch(inPp.value, verb.pp, 'pp');
+
+      const allCorrect = okBase && okPret && okPp;
+      trAnswered = true;
+
+      // Styliser chaque champ individuellement
+      const applyStyle = (el, isOk) => {
+        el.disabled = true;
+        el.className = isOk
+          ? "w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold outline-none"
+          : "w-full font-mono text-sm sm:text-base px-4 py-3 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold outline-none";
+      };
+      applyStyle(inBase, okBase);
+      applyStyle(inPret, okPret);
+      applyStyle(inPp, okPp);
+
+      const fb = document.getElementById('tr-feedback');
+      fb.classList.remove('hidden');
+
+      if (allCorrect) {
+        trStreak++;
+        setVerbLevel(verb.id, trLoopActive ? 3 : getVerbLevel(verb.id) + 1);
+        fb.className = "rounded-2xl p-4 sm:p-5 space-y-2 border border-emerald-200 bg-emerald-50 text-emerald-900";
+        fb.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-base flex items-center gap-2">
+              <i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i> ${trLoopActive ? "Parfait ! Verbe maîtrisé" : "Parfait ! +1 Boîte de Leitner"}
+            </span>
+            <button type="button" onclick="speakVerb(trQueue[trIdx])" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+              <i class="fa-solid fa-volume-high mr-1"></i> Écouter
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-800 italic">"${verb.ex}" — ${verb.exFr}</p>
+        `;
+      } else {
+        trStreak = 0;
+        setVerbLevel(verb.id, 0);
+        fb.className = "rounded-2xl p-4 sm:p-5 space-y-2.5 border border-rose-200 bg-rose-50 text-rose-950";
+        fb.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-base flex items-center gap-2 text-rose-700">
+              <i class="fa-solid fa-circle-xmark text-lg"></i> Pas tout à fait — Retiens bien la forme :
+            </span>
+            <button type="button" onclick="speakVerb(trQueue[trIdx])" class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">
+              <i class="fa-solid fa-volume-high mr-1"></i> Écouter
+            </button>
+          </div>
+          <div class="font-mono text-sm sm:text-base font-bold bg-white/80 p-3 rounded-xl border border-rose-200 text-slate-900">
+            ${verb.base} &nbsp;→&nbsp; <span class="text-indigo-700">${verb.pret}</span> &nbsp;→&nbsp; <span class="text-emerald-700">${verb.pp}</span>
+          </div>
+          <p class="text-xs text-rose-800"><strong>Rappel (${fam.shortName}) :</strong> ${fam.rule}</p>
+        `;
+      }
+
+      document.getElementById('tr-streak').textContent = trStreak;
+      document.getElementById('tr-submit-btn').classList.add('hidden');
+      const nextBtn = document.getElementById('tr-next-btn');
+      nextBtn.classList.remove('hidden');
+      nextBtn.focus();
+
+      speakVerb(verb);
+    }
+
+    function nextTrainingQuestion() {
+      trIdx++;
+      if (trIdx >= trQueue.length) {
+        if (trLoopActive) {
+          const remaining = getRemainingVerbs();
+          if (remaining.length === 0) {
+            trLoopActive = false;
+            document.getElementById('tr-filter').disabled = false;
+            document.getElementById('tr-stop-loop-btn').classList.add('hidden');
+            document.getElementById('tr-next-btn').classList.add('hidden');
+            showToast("Bravo ! Tous les verbes restants sont maîtrisés.", "success");
+            return;
+          }
+          trQueue = remaining.sort(() => Math.random() - 0.5);
+          trIdx = 0;
+          showToast("Nouvelle boucle : les mêmes verbes reviennent.", "info");
+          loadTrainingQuestion();
+          return;
+        }
+        showToast("Session terminée ! Nouveau tirage prêt.", "success");
+        initTraining();
+      } else {
+        loadTrainingQuestion();
+      }
+    }
+
+    function stopRemainingLoop() {
+      trLoopActive = false;
+      initTraining();
+      showToast("Boucle arrêtée. Ta progression a été conservée.", "info");
+    }
+
+    /**
+     * =========================================================================
+     * MODE TEST : LES 128 VERBES EN FRANÇAIS
+     * =========================================================================
+     */
+    let testStartedAt = 0;
+    let testTimerInterval = null;
+    let testFinished = false;
+
+    function formatTestTime(milliseconds) {
+      const totalSeconds = Math.floor(milliseconds / 1000);
+      const hours = Math.floor(totalSeconds / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+      const twoDigits = value => String(value).padStart(2, '0');
+      return hours > 0
+        ? `${twoDigits(hours)}:${twoDigits(minutes)}:${twoDigits(seconds)}`
+        : `${twoDigits(minutes)}:${twoDigits(seconds)}`;
+    }
+
+    function updateTestTimer() {
+      if (testStartedAt && !testFinished) {
+        document.getElementById('test-timer').textContent = formatTestTime(Date.now() - testStartedAt);
+      }
+    }
+
+    function buildVerbTestList() {
+      const tbody = document.getElementById('test-tbody');
+      tbody.innerHTML = '';
+
+      VERBS_DATA.forEach((verb, index) => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-slate-50/80';
+
+        const numberCell = document.createElement('td');
+        numberCell.className = 'py-3 px-4 text-slate-400 font-semibold';
+        numberCell.textContent = index + 1;
+        row.appendChild(numberCell);
+
+        const frenchCell = document.createElement('td');
+        frenchCell.className = 'py-3 px-4 font-semibold text-slate-800';
+        frenchCell.textContent = verb.fr;
+        row.appendChild(frenchCell);
+
+        ['base', 'pret', 'pp'].forEach(form => {
+          const cell = document.createElement('td');
+          cell.className = 'py-2 px-3 align-top';
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.autocomplete = 'off';
+          input.autocapitalize = 'none';
+          input.spellcheck = false;
+          input.dataset.verbId = verb.id;
+          input.dataset.form = form;
+          input.setAttribute('aria-label', `${verb.fr} — ${form === 'base' ? 'base verbale' : form === 'pret' ? 'prétérit' : 'participe passé'}`);
+          input.placeholder = form === 'base' ? 'to ...' : '...';
+          input.className = 'w-full min-w-[145px] font-mono text-sm px-3 py-2 rounded-lg border border-slate-200 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 outline-none';
+          cell.appendChild(input);
+
+          const correction = document.createElement('div');
+          correction.className = 'hidden mt-1 text-xs font-bold';
+          correction.dataset.correction = 'true';
+          cell.appendChild(correction);
+          row.appendChild(cell);
+        });
+
+        tbody.appendChild(row);
+      });
+    }
+
+    function startVerbTest() {
+      if (testTimerInterval) clearInterval(testTimerInterval);
+      buildVerbTestList();
+      testFinished = false;
+      testStartedAt = Date.now();
+      document.getElementById('test-timer').textContent = '00:00';
+      document.getElementById('test-results').classList.add('hidden');
+      document.getElementById('test-list-container').classList.remove('hidden');
+      document.getElementById('test-start-btn').classList.add('hidden');
+      document.getElementById('test-stop-btn').classList.remove('hidden');
+
+      testTimerInterval = setInterval(updateTestTimer, 250);
+      const firstInput = document.querySelector('#test-tbody input');
+      if (firstInput) firstInput.focus();
+    }
+
+    function stopVerbTest() {
+      if (!testStartedAt || testFinished) return;
+
+      testFinished = true;
+      clearInterval(testTimerInterval);
+      updateTestTimer();
+      document.getElementById('test-stop-btn').classList.add('hidden');
+      document.getElementById('test-start-btn').classList.remove('hidden');
+      document.getElementById('test-start-btn').innerHTML = '<i class="fa-solid fa-rotate-right mr-1"></i> Recommencer';
+
+      let score = 0;
+      VERBS_DATA.forEach(verb => {
+        ['base', 'pret', 'pp'].forEach(form => {
+          const input = document.querySelector(`#test-tbody input[data-verb-id="${verb.id}"][data-form="${form}"]`);
+          const isCorrect = checkFieldMatch(input.value, verb[form], form);
+          if (isCorrect) score++;
+
+          input.disabled = true;
+          input.className = isCorrect
+            ? 'w-full min-w-[145px] font-mono text-sm px-3 py-2 rounded-lg border border-emerald-500 bg-emerald-50 text-emerald-900 font-bold'
+            : 'w-full min-w-[145px] font-mono text-sm px-3 py-2 rounded-lg border border-rose-400 bg-rose-50 text-rose-900';
+
+          const correction = input.nextElementSibling;
+          correction.textContent = isCorrect ? 'Correct' : `Réponse : ${verb[form]}`;
+          correction.className = `mt-1 text-xs font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'}`;
+        });
+      });
+
+      const total = VERBS_DATA.length * 3;
+      const percent = Math.round((score / total) * 100);
+      const grade = percent >= 90 ? 'Excellent !' :
+        percent >= 80 ? 'Très bien !' :
+        percent >= 70 ? 'Bien !' :
+        percent >= 60 ? 'Assez bien' :
+        percent >= 50 ? 'Passable' : 'À retravailler';
+      const result = document.getElementById('test-results');
+      result.className = 'rounded-2xl border border-indigo-200 bg-indigo-50 p-5 text-indigo-950';
+      result.innerHTML = `
+        <h3 class="text-xl font-extrabold">${grade}</h3>
+        <div class="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm font-semibold">
+          <span>${score} / ${total} bonnes formes</span>
+          <span>${percent}%</span>
+          <span>Note : ${(score / total * 20).toFixed(1)} / 20</span>
+          <span>Temps : ${formatTestTime(Date.now() - testStartedAt)}</span>
+        </div>
+        <p class="mt-2 text-xs text-indigo-800">Les bonnes réponses sont en vert ; les formes à revoir sont indiquées sous chaque case.</p>
+      `;
+      result.classList.remove('hidden');
+      result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    /**
+     * =========================================================================
+     * 8. MODE 3 : DÉFI CONTEXTE (QCM DANS UNE PHRASE RÉELLE)
+     * =========================================================================
+     */
+    let ctxScore = 0;
+    let currentCtxVerb = null;
+    let currentCtxAnswer = "";
+    let ctxLocked = false;
+
+    function nextContextQuestion() {
+      ctxLocked = false;
+      const expBox = document.getElementById('ctx-explanation');
+      expBox.classList.add('hidden');
+
+      // Choisir un verbe dont la phrase contient clairement le prétérit ou le participe passé
+      let targetWord = "";
+      let verb = null;
+      let attempts = 0;
+
+      while (!targetWord && attempts < 50) {
+        attempts++;
+        const candidate = VERBS_DATA[Math.floor(Math.random() * VERBS_DATA.length)];
+        // Éviter "was / were" ou "(up)" complexes pour le remplacement automatique de mot unique
+        if (candidate.pret.includes('/') || candidate.pret.includes('(')) continue;
+
+        const regexPret = new RegExp(`\\b${candidate.pret}\\b`, 'i');
+        const regexPp = new RegExp(`\\b${candidate.pp}\\b`, 'i');
+
+        if (regexPret.test(candidate.ex)) {
+          verb = candidate;
+          targetWord = candidate.ex.match(regexPret)[0];
+        } else if (regexPp.test(candidate.ex)) {
+          verb = candidate;
+          targetWord = candidate.ex.match(regexPp)[0];
+        }
+      }
+
+      currentCtxVerb = verb;
+      currentCtxAnswer = targetWord;
+
+      const maskedSentence = verb.ex.replace(
+        new RegExp(`\\b${targetWord}\\b`),
+        `<span class="inline-block px-4 py-0.5 mx-1 bg-indigo-100 text-indigo-700 rounded-lg border-b-2 border-indigo-400 font-mono">______</span>`
+      );
+
+      document.getElementById('ctx-sentence').innerHTML = maskedSentence;
+      document.getElementById('ctx-translation').textContent = `Traduction : « ${verb.exFr} » (${verb.base})`;
+
+      // Construire 3 distracteurs crédibles (faux régulier en -ed, base verbale, autre forme)
+      const baseRaw = verb.base.replace(/^to\s+/i, '');
+      const fakeRegular = baseRaw.endsWith('e') ? `${baseRaw}d` : `${baseRaw}ed`;
+      const distractors = new Set([targetWord.toLowerCase()]);
+      const candidates = [
+        baseRaw,
+        fakeRegular,
+        verb.pret.toLowerCase(),
+        verb.pp.toLowerCase(),
+        baseRaw + 'en',
+        baseRaw + 't'
+      ];
+
+      for (const c of candidates) {
+        if (distractors.size < 4 && c !== targetWord.toLowerCase()) {
+          distractors.add(c);
+        }
+      }
+
+      // Compléter si besoin avec un verbe voisin
+      while (distractors.size < 4) {
+        const randV = VERBS_DATA[Math.floor(Math.random() * VERBS_DATA.length)];
+        if (!randV.pret.includes('/')) distractors.add(randV.pret.toLowerCase());
+      }
+
+      const options = Array.from(distractors).sort(() => Math.random() - 0.5);
+      const optContainer = document.getElementById('ctx-options');
+      optContainer.innerHTML = '';
+
+      options.forEach(opt => {
+        // Respecter la majuscule si le mot était en début de phrase
+        const displayOpt = targetWord[0] === targetWord[0].toUpperCase()
+          ? opt.charAt(0).toUpperCase() + opt.slice(1)
+          : opt;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "ctx-opt-btn p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 font-mono font-bold text-base text-slate-800 transition-all text-center active:scale-95";
+        btn.textContent = displayOpt;
+        btn.onclick = () => checkContextOption(btn, displayOpt);
+        optContainer.appendChild(btn);
+      });
+    }
+
+    function checkContextOption(clickedBtn, chosen) {
+      if (ctxLocked) return;
+      ctxLocked = true;
+
+      const isRight = chosen.toLowerCase() === currentCtxAnswer.toLowerCase();
+      const expBox = document.getElementById('ctx-explanation');
+      expBox.classList.remove('hidden');
+
+      document.querySelectorAll('.ctx-opt-btn').forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent.toLowerCase() === currentCtxAnswer.toLowerCase()) {
+          btn.className = "ctx-opt-btn p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 font-mono font-bold text-base text-emerald-800 text-center";
+        } else if (btn === clickedBtn && !isRight) {
+          btn.className = "ctx-opt-btn p-4 rounded-2xl border-2 border-rose-500 bg-rose-50 font-mono font-bold text-base text-rose-800 text-center";
+        }
+      });
+
+      if (isRight) {
+        ctxScore++;
+        document.getElementById('ctx-score').textContent = ctxScore;
+        setVerbLevel(currentCtxVerb.id, getVerbLevel(currentCtxVerb.id) + 1);
+        expBox.className = "p-4 rounded-2xl text-sm space-y-2 bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        expBox.innerHTML = `
+          <div>
+            <div class="font-bold"><i class="fa-solid fa-check-circle text-emerald-600 mr-1"></i> Exact !</div>
+            <div class="text-xs mt-0.5 font-mono">${currentCtxVerb.base} → ${currentCtxVerb.pret} → ${currentCtxVerb.pp}</div>
+          </div>
+          <button onclick="nextContextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0">
+            Phrase suivante <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        `;
+      } else {
+        expBox.className = "p-4 rounded-2xl text-sm space-y-2 bg-rose-50 border border-rose-200 text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3";
+        expBox.innerHTML = `
+          <div>
+            <div class="font-bold"><i class="fa-solid fa-circle-xmark text-rose-600 mr-1"></i> Attention au piège !</div>
+            <div class="text-xs mt-0.5">La bonne forme était <strong class="font-mono">${currentCtxAnswer}</strong> (${currentCtxVerb.base} → ${currentCtxVerb.pret} → ${currentCtxVerb.pp}).</div>
+          </div>
+          <button onclick="nextContextQuestion()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shrink-0">
+            Continuer <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        `;
+      }
+
+      speakText(currentCtxVerb.ex);
+    }
+
+    /**
+     * =========================================================================
+     * 9. MODE 4 : FICHE MÉMO COMPLÈTE & RECHERCHE INSTANTANÉE
+     * =========================================================================
+     */
+    function renderMemoTable() {
+      const query = document.getElementById('memo-search').value.trim().toLowerCase();
+      const famFilter = document.getElementById('memo-family-filter').value;
+      const tbody = document.getElementById('memo-tbody');
+      tbody.innerHTML = '';
+
+      const filtered = VERBS_DATA.filter(v => {
+        const matchFam = famFilter === 'ALL' || v.fam === famFilter;
+        const matchText = !query ||
+          v.base.toLowerCase().includes(query) ||
+          v.pret.toLowerCase().includes(query) ||
+          v.pp.toLowerCase().includes(query) ||
+          v.fr.toLowerCase().includes(query);
+        return matchFam && matchText;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-sm">Aucun verbe trouvé pour « ${query} ».</td></tr>`;
+        return;
+      }
+
+      const levelLabels = [
+        { text: 'Boîte 0', cls: 'bg-slate-100 text-slate-600' },
+        { text: 'Boîte 1', cls: 'bg-amber-100 text-amber-800' },
+        { text: 'Boîte 2', cls: 'bg-sky-100 text-sky-800' },
+        { text: 'Maîtrisé', cls: 'bg-emerald-100 text-emerald-800' }
+      ];
+
+      filtered.forEach(v => {
+        const fam = FAMILIES[v.fam];
+        const lvl = getVerbLevel(v.id);
+        const lvlInfo = levelLabels[lvl];
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-50/90 transition-colors";
+        tr.innerHTML = `
+          <td class="py-3 px-4">
+            <button onclick='speakVerb(${JSON.stringify(v).replace(/'/g, "&apos;")})' class="w-8 h-8 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white flex items-center justify-center transition-colors" title="Écouter">
+              <i class="fa-solid fa-volume-high text-xs"></i>
+            </button>
+          </td>
+          <td class="py-3 px-4 font-mono font-bold text-slate-900">${v.base}</td>
+          <td class="py-3 px-4 font-mono font-semibold text-indigo-700">${v.pret}</td>
+          <td class="py-3 px-4 font-mono font-semibold text-emerald-700">${v.pp}</td>
+          <td class="py-3 px-4 text-slate-700 font-medium">${v.fr}</td>
+          <td class="py-3 px-4 hidden sm:table-cell">
+            <span class="px-2.5 py-1 rounded-md text-[11px] font-bold ${fam.badgeClass}">${fam.shortName}</span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${lvlInfo.cls}">${lvlInfo.text}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 10. INITIALISATION AU CHARGEMENT
+     * =========================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateDashboardUI();
+    });
+  </script>
+</body>
+</html>

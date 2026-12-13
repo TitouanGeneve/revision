@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiche de révision : Arithmétique et algorithmique</title>
+<meta name="claude:search" content="Fiche de révision en français sur l'arithmétique (nombres premiers, diviseurs, décomposition en facteurs premiers, PGCD, problèmes) et l'algorithmique en Python (if, for, while, def et return), avec exemples commentés et exercices corrigés.">
+<style>
+:root {
+  box-sizing: border-box;
+  --bg: #fafaf7;
+  --surface: #ffffff;
+  --text: #1f2328;
+  --muted: #5b6370;
+  --accent: #2563eb;
+  --accent-soft: #e8f0fe;
+  --code-bg: #f1f3f6;
+  --border: #dde1e7;
+  --ok: #15803d;
+  --warn: #b45309;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15171c;
+    --surface: #1d2027;
+    --text: #e6e8ec;
+    --muted: #9aa3b2;
+    --accent: #7aa7ff;
+    --accent-soft: #223355;
+    --code-bg: #111318;
+    --border: #2f343e;
+    --ok: #4ade80;
+    --warn: #fbbf24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15171c;
+  --surface: #1d2027;
+  --text: #e6e8ec;
+  --muted: #9aa3b2;
+  --accent: #7aa7ff;
+  --accent-soft: #223355;
+  --code-bg: #111318;
+  --border: #2f343e;
+  --ok: #4ade80;
+  --warn: #fbbf24;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  font-size: 16px;
+}
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+header.top {
+  background: var(--accent);
+  color: #fff;
+  padding: 2.5rem 1.25rem 2rem;
+  padding-top: calc(2.5rem + env(safe-area-inset-top, 0px));
+}
+header.top h1 { margin: 0 auto; max-width: 860px; font-size: 1.9rem; }
+header.top p { margin: .4rem auto 0; max-width: 860px; opacity: .9; }
+nav.sommaire {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 2rem;
+}
+nav.sommaire ol { margin: .3rem 0 0; padding-left: 1.2rem; }
+nav.sommaire a { color: var(--accent); text-decoration: none; }
+nav.sommaire a:hover { text-decoration: underline; }
+section.chapitre {
+  margin-bottom: 3rem;
+}
+h2 {
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: .3rem;
+  margin-top: 2.5rem;
+}
+h3 { font-size: 1.15rem; margin: 1.8rem 0 .5rem; color: var(--accent); }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin: 1rem 0;
+}
+.card h4 { margin: 0 0 .4rem; font-size: 1rem; }
+.rule {
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+.piege {
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  border-left: 4px solid var(--warn);
+  padding: .7rem 1rem;
+  border-radius: 6px;
+  margin: 1rem 0;
+}
+ul.clean { padding-left: 1.2rem; }
+ul.clean li { margin: .25rem 0; }
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: .9rem 1rem;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .9rem;
+  line-height: 1.5;
+}
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  background: var(--code-bg);
+  padding: .1rem .35rem;
+  border-radius: 4px;
+  font-size: .9em;
+}
+pre code { background: none; padding: 0; }
+.trace-table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+.trace-table th, .trace-table td {
+  border: 1px solid var(--border);
+  padding: .45rem .6rem;
+  text-align: center;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.trace-table th { background: var(--accent-soft); }
+.grid2 { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+details.exo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: .9rem 1.2rem;
+  margin: .8rem 0;
+}
+details.exo summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent);
+}
+details.exo[open] summary { margin-bottom: .6rem; }
+details.exo .reponse { color: var(--ok); margin-top: .6rem; border-top: 1px dashed var(--border); padding-top: .6rem; }
+.checklist label {
+  display: block;
+  padding: .35rem 0;
+  cursor: pointer;
+}
+.checklist input { margin-right: .5rem; transform: scale(1.1); }
+.checklist label.fait { color: var(--muted); text-decoration: line-through; }
+.wrap-scroll { overflow-x: auto; }
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: .85rem;
+  padding: 2rem 1rem;
+}
+</style>
+<link rel="stylesheet" href="../../assets/revision-theme.css">
+</head>
+<body class="algorithm-sheet">
+
+<header class="top">
+  <a class="revision-hub-link" href="../../index.html">← Hub des révisions</a>
+  <h1>Fiche de révision : Arithmétique et algorithmique</h1>
+  <p>Cours, exemples commentés et exercices corrigés</p>
+</header>
+
+<main>
+
+<nav class="sommaire">
+  <strong>Sommaire</strong>
+  <ol>
+    <li><a href="#premiers">Nombres premiers</a></li>
+    <li><a href="#diviseurs">Diviseurs et multiples</a></li>
+    <li><a href="#decomposition">Décomposition en facteurs premiers</a></li>
+    <li><a href="#pgcd">PGCD</a></li>
+    <li><a href="#problemes">Résoudre un problème</a></li>
+    <li><a href="#algo">Algorithmique en Python</a></li>
+    <li><a href="#exercices">Exercices corrigés</a></li>
+    <li><a href="#checklist">Checklist avant l'évaluation</a></li>
+  </ol>
+</nav>
+
+<!-- ============ ARITHMÉTIQUE ============ -->
+<section class="chapitre" id="arith">
+<h2>1. Arithmétique</h2>
+
+<section id="premiers">
+<h3>Nombres premiers</h3>
+<div class="rule">Un nombre premier a <strong>exactement deux diviseurs</strong> : 1 et lui-même.</div>
+<ul class="clean">
+  <li><strong>1 n'est pas premier</strong> (il n'a qu'un seul diviseur).</li>
+  <li>Premiers à connaître : 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47.</li>
+  <li>Pour tester si n est premier, il suffit de chercher un diviseur entre 2 et √n.</li>
+</ul>
+<div class="card">
+  <h4>Exemple : 91 est-il premier ?</h4>
+  <p>√91 ≈ 9,5. On teste 2, 3, 5, 7 : 91 n'est pas divisible par 2, 3 ni 5, mais <strong>91 = 7 × 13</strong>. Donc 91 n'est pas premier.</p>
+</div>
+</section>
+
+<section id="diviseurs">
+<h3>Diviseurs et multiples</h3>
+<p><strong>d divise n</strong> signifie qu'il existe un entier k tel que n = d × k. On dit aussi que n est un multiple de d.</p>
+<div class="card">
+  <h4>Critères de divisibilité</h4>
+  <div class="wrap-scroll">
+  <table class="trace-table">
+    <tr><th>Par</th><th>Condition</th><th>Exemple</th></tr>
+    <tr><td>2</td><td>chiffre des unités pair</td><td>374 → oui</td></tr>
+    <tr><td>3</td><td>somme des chiffres divisible par 3</td><td>372 : 3+7+2 = 12 → oui</td></tr>
+    <tr><td>5</td><td>chiffre des unités 0 ou 5</td><td>385 → oui</td></tr>
+    <tr><td>9</td><td>somme des chiffres divisible par 9</td><td>738 : 18 → oui</td></tr>
+    <tr><td>10</td><td>chiffre des unités 0</td><td>420 → oui</td></tr>
+  </table>
+  </div>
+</div>
+</section>
+
+<section id="decomposition">
+<h3>Décomposition en facteurs premiers</h3>
+<p>On divise successivement par les plus petits nombres premiers possibles jusqu'à obtenir 1.</p>
+<div class="card">
+  <h4>Exemple : 360</h4>
+  <pre><code>360 ÷ 2 = 180
+180 ÷ 2 =  90
+ 90 ÷ 2 =  45
+ 45 ÷ 3 =  15
+ 15 ÷ 3 =   5
+  5 ÷ 5 =   1
+
+360 = 2³ × 3² × 5</code></pre>
+</div>
+<div class="rule"><strong>Astuce :</strong> le nombre de diviseurs se lit dans les exposants. Pour 360 : (3+1)(2+1)(1+1) = <strong>24 diviseurs</strong>.</div>
+</section>
+
+<section id="pgcd">
+<h3>PGCD (plus grand commun diviseur)</h3>
+<p>Le PGCD de deux nombres est le plus grand nombre qui les divise tous les deux.</p>
+
+<div class="grid2">
+<div class="card">
+  <h4>Méthode 1 : facteurs premiers</h4>
+  <p>On prend les facteurs communs, chacun avec le <strong>plus petit</strong> exposant.</p>
+  <pre><code>36 = 2² × 3²
+60 = 2² × 3 × 5
+PGCD = 2² × 3 = 12</code></pre>
+</div>
+<div class="card">
+  <h4>Méthode 2 : algorithme d'Euclide</h4>
+  <p>On divise a par b, puis b par le reste, etc., jusqu'à un reste nul. Le dernier diviseur non nul est le PGCD.</p>
+</div>
+</div>
+
+<div class="card">
+  <h4>Exemple : PGCD(252 ; 198) par Euclide</h4>
+  <pre><code>252 = 198 × 1 + 54
+198 =  54 × 3 + 36
+ 54 =  36 × 1 + 18
+ 36 =  18 × 2 +  0
+
+PGCD(252 ; 198) = 18</code></pre>
+</div>
+
+<div class="rule">
+  <strong>Vocabulaire :</strong>
+  <ul class="clean">
+    <li>Deux nombres sont <strong>premiers entre eux</strong> si leur PGCD vaut 1.</li>
+    <li>Simplifier une fraction revient à diviser le numérateur et le dénominateur par leur PGCD : 252/198 = 14/11.</li>
+    <li>Relation avec le PPCM : PGCD(a ; b) × PPCM(a ; b) = a × b.</li>
+  </ul>
+</div>
+</section>
+
+<section id="problemes">
+<h3>Résoudre un problème</h3>
+<div class="card">
+  <h4>Reconnaître le bon outil</h4>
+  <ul class="clean">
+    <li>« Partager en groupes identiques, sans reste, le plus grand nombre de groupes possible » → <strong>PGCD</strong></li>
+    <li>« Au bout de combien de temps deux événements périodiques coïncident-ils ? » → <strong>PPCM</strong></li>
+    <li>« Pavage d'un rectangle par des carrés identiques de côté maximal » → <strong>PGCD</strong></li>
+  </ul>
+</div>
+<div class="card">
+  <h4>Exemple corrigé</h4>
+  <p>Un professeur a 252 stylos bleus et 198 stylos rouges. Il veut faire le maximum de lots identiques, sans reste.</p>
+  <ol>
+    <li><strong>Traduire :</strong> on cherche le plus grand nombre de lots = PGCD(252 ; 198).</li>
+    <li><strong>Calculer :</strong> PGCD = 18.</li>
+    <li><strong>Répondre :</strong> il peut faire <strong>18 lots</strong>, chacun avec 252 ÷ 18 = <strong>14 stylos bleus</strong> et 198 ÷ 18 = <strong>11 stylos rouges</strong>.</li>
+  </ol>
+</div>
+</section>
+</section>
+
+<!-- ============ ALGORITHMIQUE ============ -->
+<section class="chapitre" id="algo">
+<h2>2. Algorithmique en Python</h2>
+
+<h3>Variables et affectation</h3>
+<pre><code>x = 5        # on affecte la valeur 5 à x
+x = x + 1    # x devient 6 : ce n'est PAS une égalité mathématique</code></pre>
+
+<h3>Structure conditionnelle : if / elif / else</h3>
+<pre><code>n = 7
+if n % 2 == 0:
+    print("pair")
+else:
+    print("impair")      # affiche : impair</code></pre>
+
+<h3>Boucle for (nombre d'étapes connu)</h3>
+<pre><code>s = 0
+for i in range(1, 6):    # i prend 1, 2, 3, 4, 5
+    s = s + i
+print(s)                 # 15</code></pre>
+<div class="piege"><strong>Attention :</strong> <code>range(a, b)</code> s'arrête à <strong>b − 1</strong>. « Pour i allant de 1 à 5 » s'écrit <code>range(1, 6)</code>.</div>
+
+<h3>Boucle while (tant que la condition est vraie)</h3>
+<pre><code>a, b = 252, 198
+while b != 0:
+    a, b = b, a % b
+print(a)                 # 18</code></pre>
+<div class="piege">Une boucle <code>while</code> doit faire évoluer la condition, sinon elle ne s'arrête jamais.</div>
+
+<h3>Fonctions : def et return</h3>
+<pre><code>def carre(x):
+    y = x * x
+    return y
+
+print(carre(4))          # 16
+z = carre(3) + 1         # z vaut 10 : on peut réutiliser la valeur</code></pre>
+<div class="rule">
+  <ul class="clean">
+    <li><code>def</code> définit la fonction ; <code>return</code> renvoie une valeur.</li>
+    <li><strong><code>return</code> ≠ <code>print</code></strong> : <code>return</code> renvoie une valeur utilisable ensuite, <code>print</code> se contente de l'afficher.</li>
+    <li><code>return</code> met fin à la fonction immédiatement.</li>
+  </ul>
+</div>
+
+<h3>Exemples types à connaître</h3>
+
+<div class="card">
+  <h4>Somme des n premiers entiers</h4>
+<pre><code>def somme(n):
+    s = 0
+    for i in range(1, n + 1):
+        s = s + i
+    return s
+
+print(somme(4))         # 1 + 2 + 3 + 4 = 10</code></pre>
+</div>
+
+<div class="card">
+  <h4>Test de primalité</h4>
+<pre><code>def est_premier(n):
+    if n &lt; 2:
+        return False
+    for d in range(2, int(n ** 0.5) + 1):
+        if n % d == 0:
+            return False
+    return True
+
+print(est_premier(91))  # False (91 = 7 × 13)
+print(est_premier(13))  # True</code></pre>
+</div>
+
+<div class="card">
+  <h4>PGCD par Euclide</h4>
+<pre><code>def pgcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+
+print(pgcd(252, 198))   # 18</code></pre>
+</div>
+
+<div class="card">
+  <h4>Nombre de diviseurs</h4>
+<pre><code>def nb_diviseurs(n):
+    compteur = 0
+    for d in range(1, n + 1):
+        if n % d == 0:
+            compteur = compteur + 1
+    return compteur
+
+print(nb_diviseurs(360))  # 24</code></pre>
+</div>
+
+<h3>Trace d'exécution</h3>
+<p>Pour vérifier un algorithme à la main, on note à chaque étape la valeur des variables. Exemple avec <code>pgcd(12, 8)</code> :</p>
+<div class="wrap-scroll">
+<table class="trace-table">
+  <tr><th>a</th><th>b</th><th>a % b</th></tr>
+  <tr><td>12</td><td>8</td><td>4</td></tr>
+  <tr><td>8</td><td>4</td><td>0</td></tr>
+  <tr><td>4</td><td>0</td><td>fin</td></tr>
+</table>
+</div>
+<p>Résultat : <strong>4</strong>.</p>
+
+<h3>Pièges classiques</h3>
+<ul class="clean">
+  <li><code>=</code> affecte une valeur, <code>==</code> compare deux valeurs.</li>
+  <li><code>%</code> donne le <strong>reste</strong>, <code>//</code> le <strong>quotient entier</strong>, <code>**</code> la puissance.</li>
+  <li>Ne pas oublier les <strong>deux-points</strong> après <code>def</code>, <code>for</code>, <code>while</code>, <code>if</code>, <code>else</code>.</li>
+  <li>Respecter l'<strong>indentation</strong> : elle définit ce qui appartient à la boucle ou à la fonction.</li>
+</ul>
+</section>
+
+<!-- ============ EXERCICES ============ -->
+<section id="exercices">
+<h2>3. Exercices corrigés</h2>
+
+<details class="exo">
+  <summary>Exercice 1 : Nombre premier</summary>
+  <p>Le nombre 143 est-il premier ? Justifier.</p>
+  <div class="reponse">143 = 11 × 13, donc 143 n'est pas premier.</div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 2 : Décomposition</summary>
+  <p>Décomposer 540 en facteurs premiers et donner le nombre de diviseurs.</p>
+  <div class="reponse">540 = 2² × 3³ × 5, et le nombre de diviseurs est (2+1)(3+1)(1+1) = 24.</div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 3 : PGCD</summary>
+  <p>Calculer PGCD(150 ; 84) par Euclide.</p>
+  <div class="reponse">150 = 84 × 1 + 66 ; 84 = 66 × 1 + 18 ; 66 = 18 × 3 + 12 ; 18 = 12 × 1 + 6 ; 12 = 6 × 2 + 0. Donc PGCD = 6.</div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 4 : Problème</summary>
+  <p>Un jardinier dispose de 120 tulipes et 180 jonquilles. Il veut faire des bouquets identiques, en utilisant toutes les fleurs. Quel est le nombre maximal de bouquets ?</p>
+  <div class="reponse">PGCD(120 ; 180) = 60. Il peut faire 60 bouquets de 2 tulipes et 3 jonquilles chacun.</div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 5 : Trace</summary>
+  <p>Donner le résultat de <code>pgcd(35, 15)</code> en traçant les valeurs de a et b.</p>
+  <div class="reponse">
+    <table class="trace-table">
+      <tr><th>a</th><th>b</th><th>a % b</th></tr>
+      <tr><td>35</td><td>15</td><td>5</td></tr>
+      <tr><td>15</td><td>5</td><td>0</td></tr>
+      <tr><td>5</td><td>0</td><td>fin</td></tr>
+    </table>
+    Résultat : 5.
+  </div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 6 : Écrire une fonction</summary>
+  <p>Écrire une fonction <code>somme_carres(n)</code> qui renvoie 1² + 2² + … + n².</p>
+  <div class="reponse">
+<pre><code>def somme_carres(n):
+    s = 0
+    for i in range(1, n + 1):
+        s = s + i * i
+    return s
+
+print(somme_carres(3))   # 14</code></pre>
+  </div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 7 : Boucle while</summary>
+  <p>Qu'affiche ce programme ?</p>
+<pre><code>n = 1000
+c = 0
+while n > 1:
+    n = n // 2
+    c = c + 1
+print(c)</code></pre>
+  <div class="reponse">Le programme affiche <strong>9</strong> : 1000 → 500 → 250 → 125 → 62 → 31 → 15 → 7 → 3 → 1, soit 9 divisions.</div>
+</details>
+
+<details class="exo">
+  <summary>Exercice 8 : Corriger une erreur</summary>
+  <p>Cette fonction doit renvoyer True si n est pair. Quelle est l'erreur ?</p>
+<pre><code>def est_pair(n):
+    if n % 2 = 0:
+        return True
+    else:
+        return False</code></pre>
+  <div class="reponse">Il faut <code>==</code> pour comparer, et non <code>=</code> (affectation). Correction : <code>if n % 2 == 0:</code>.</div>
+</details>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+<h2>4. Checklist avant l'évaluation</h2>
+<div class="card checklist">
+  <label><input type="checkbox"> Définition exacte d'un nombre premier (et pourquoi 1 n'en est pas un)</label>
+  <label><input type="checkbox"> Décomposition en facteurs premiers en moins de deux minutes</label>
+  <label><input type="checkbox"> PGCD par décomposition <strong>et</strong> par Euclide</label>
+  <label><input type="checkbox"> Reconnaître un problème de PGCD ou de PPCM</label>
+  <label><input type="checkbox"> Différence entre <code>for</code> (nombre d'étapes connu) et <code>while</code> (condition)</label>
+  <label><input type="checkbox"> <code>range(a, b)</code> s'arrête à b − 1</label>
+  <label><input type="checkbox"> <code>return</code> renvoie une valeur, <code>print</code> affiche</label>
+  <label><input type="checkbox"> Faire une trace d'exécution sur un petit exemple</label>
+</div>
+</section>
+
+</main>
+
+<footer>Fiche de révision : bonne préparation !</footer>
+
+</body>
+</html>

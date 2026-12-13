@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Révision BTS SIO 1 · Systèmes & Réseaux</title>
+<meta name="claude:search" content="Application de révision en français pour le BTS SIO 1re année : fiches, cartes mémoire, quiz, statistiques et points de progression sur le modèle OSI, les protocoles, l'adressage IP, les disques, Windows et la ligne de commande, à partir des cours fournis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f0e6;--surface:#fffdf8;--ink:#1c2230;--muted:#6b6557;--line:#e2dacb;--accent:#b4502c;--ok:#3f7a5a;--ko:#b03a3a;--r:14px;--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root[data-theme=dark]{--bg:#14171e;--surface:#1c2029;--ink:#ece6d8;--muted:#9c9585;--line:#2f3542;--accent:#e08a63;--ok:#7fc29c;--ko:#e07c7c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+button{font-family:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:230px;flex:0 0 230px;padding:28px 18px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.brand{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}
+.brand small{display:block;font:500 13px var(--sans);color:var(--muted);margin-top:4px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:10px;font-weight:500}
+.nav a.on,.nav a:hover{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.foot{margin-top:auto;font-size:14px;color:var(--muted)}
+main{flex:1;min-width:0;max-width:1080px;padding:36px clamp(16px,4vw,48px)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);margin:0 0 6px;letter-spacing:-.01em}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 12px}
+h3{font-size:15px;margin:18px 0 6px}
+.lead{color:var(--muted);margin:0 0 24px}
+.sec{margin:32px 0}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.v{font:600 28px var(--serif)}
+.l{color:var(--muted);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .6s ease}
+.btn{font:600 15px var(--sans);border:0;border-radius:10px;padding:10px 16px;background:var(--accent);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chart{display:flex;align-items:flex-end;gap:5px;height:140px;margin-bottom:22px}
+.chart div{flex:1;background:var(--accent);opacity:.85;border-radius:6px 6px 2px 2px;min-height:3px;position:relative}
+.chart div span{position:absolute;top:100%;margin-top:4px;left:-4px;right:-4px;text-align:center;font-size:10px;color:var(--muted)}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin:22px 0}
+.tabs button{background:none;border:0;padding:10px 14px;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--ink);border-color:var(--accent)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;font-size:14px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ch{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;margin-bottom:8px}
+.ch:hover{border-color:var(--accent)}
+.ch b{font-weight:600}
+.ch .pct{font-size:13px;color:var(--muted);white-space:nowrap}
+dl{margin:0}
+dt{font-weight:600;margin-top:12px}
+dd{margin:2px 0 0;color:var(--muted)}
+ul.k{padding-left:20px;margin:6px 0}
+ul.k li{margin:4px 0}
+.flash{min-height:230px;display:grid;place-items:center;text-align:center;padding:28px;font:500 22px/1.4 var(--serif);cursor:pointer;user-select:none}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:500 15px var(--sans);cursor:pointer}
+.opt.on{border-color:var(--ink)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--surface))}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 14%,var(--surface))}
+.feed{padding:14px;border-radius:12px;margin-top:12px;background:var(--bg);border:1px dashed var(--line)}
+.tag{display:inline-block;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.badges{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.badge.lock{opacity:.5}
+.badge .ic{width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;margin-bottom:8px}
+.badge.lock .ic{background:var(--line);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--muted);font-weight:600}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);opacity:0;transition:.3s;bottom:24px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+input.search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px var(--sans);margin-bottom:20px}
+.empty{color:var(--muted);padding:20px 0}
+.ipin{display:block;margin-top:4px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px var(--sans);width:100%}
+.ipin.ok{border-color:var(--ok)}.ipin.ko{border-color:var(--ko)}
+code{font-size:13px;word-break:break-all}
+ol.k{padding-left:20px;margin:6px 0}ol.k li{margin:4px 0}
+@media(max-width:820px){
+ .app{display:block}
+ .side{position:fixed;left:0;right:0;bottom:0;top:auto;height:auto;width:auto;flex-direction:row;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));border-right:0;border-top:1px solid var(--line);background:var(--surface);z-index:5}
+ .brand,.foot{display:none}
+ .nav{flex-direction:row;width:100%;justify-content:space-around}
+ .nav a{padding:8px 4px;font-size:12px;text-align:center}
+ main{padding:24px 16px 120px}
+ .flash{min-height:180px;font-size:19px}
+}
+</style>
+<link rel="stylesheet" href="../../assets/revision-theme.css">
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand">Révision<small>BTS SIO 1 · Systèmes &amp; Réseaux</small></div>
+  <nav class="nav">
+   <a class="revision-hub-link" href="../../index.html">← Hub</a>
+   <a href="#/" data-p="">Tableau de bord</a>
+   <a href="#/matieres" data-p="matieres">Matières</a>
+   <a href="#/stats" data-p="stats">Statistiques</a>
+   <a href="#/calcul-ip" data-p="calcul-ip">Calcul IP</a>
+   <a href="#/recompenses" data-p="recompenses">Récompenses</a>
+   <a href="#/reglages" data-p="reglages">Paramètres</a>
+  </nav>
+  <div class="foot" id="streakSide"></div>
+ </aside>
+ <main id="view"></main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+const KEY="revision-bts-sio1-v1";
+
+/* ---------- CONTENU (tiré des documents fournis) ---------- */
+const V=(l,q,vrai,e)=>[l,"vf",q,["Vrai","Faux"],vrai?0:1,e];
+const Q=(l,q,o,a,e)=>[l,"qcm",q,o,a,e];
+const M=(l,q,o,a,e)=>[l,"multi",q,o,a,e];
+const DATA=[
+{id:"res",name:"Réseaux",chapters:[
+ {id:"osi",title:"Modèle OSI et encapsulation",src:"Cours « Modèle OSI – schéma complet »",
+  fiche:{ess:["Le modèle OSI découpe la communication réseau en 7 couches. Chaque couche rend service à celle du dessus.","À l'envoi, chaque couche ajoute son entête : c'est l'encapsulation."],
+   def:[["Couche 1 – Physique","Transfert des bits entre deux cartes réseau (ex. Gigabit, xDSL)."],["Couche 2 – Liaison","Transfert entre deux cartes d'un même LAN. PDU : trame. Adresses MAC."],["Couche 3 – Réseau","Routage des paquets de bout en bout. PDU : paquet. Adresses IP, TTL."],["Couche 4 – Transport","Transfert de processus à processus. PDU : segment. Ports, numéros de séquence."],["Couche 5 – Session","Gère les sessions entre les applications."],["Couche 6 – Présentation","Conversion des formats, chiffrement et déchiffrement."],["Couche 7 – Application","Point d'accès aux services : DNS, DHCP, SSH, HTML, XML, JSON."]],
+   ret:["De bas en haut : Physique, Liaison, Réseau, Transport, Session, Présentation, Application.","Une trame (couche 2) transporte un paquet (couche 3), qui transporte un segment (couche 4)."]},
+  cards:[["Combien de couches compte le modèle OSI ?","7 couches, de la physique (1) à l'application (7)."],["Quel est le PDU de la couche Transport ?","Le segment."],["Quelles adresses sont utilisées en couche 2 ?","Les adresses MAC source et destination."],["Quelle couche assure le routage des paquets ?","La couche 3, Réseau."],["Quelle couche gère le chiffrement et le déchiffrement ?","La couche 6, Présentation."]],
+  quiz:[
+   Q("facile","Combien de couches compte le modèle OSI ?",["5","6","7","8"],2,"Le modèle OSI comporte 7 couches."),
+   Q("facile","Quel est le PDU de la couche 2 (liaison) ?",["Segment","Paquet","Trame","Bit"],2,"En couche 2, l'unité de données est la trame."),
+   Q("intermédiaire","Quelles adresses figurent dans l'entête de la trame ?",["Adresses IP","Adresses MAC","Ports TCP","TTL"],1,"La trame porte les adresses MAC source et destination."),
+   V("intermédiaire","Le routage des paquets entre réseaux est assuré par la couche 3.",true,"La couche Réseau (3) gère le routage de bout en bout."),
+   Q("difficile","Quelle couche gère le chiffrement et le déchiffrement des données ?",["Session","Présentation","Transport","Réseau"],1,"C'est la couche 6, Présentation."),
+   M("difficile","Quelles affirmations sur la couche Transport (4) sont exactes ?",["Elle utilise des numéros de port","Elle route les paquets via leurs adresses IP","Elle segmente les données","Elle transporte des trames Ethernet"],[0,2],"Le transport utilise les ports et segmente les données. Le routage relève de la couche 3 et les trames de la couche 2.")
+  ]},
+ {id:"proto",title:"Protocoles de la pile réseau",src:"Document « Protocoles »",
+  fiche:{ess:["Chaque protocole a un rôle précis : adressage, transport, résolution d'adresses, diagnostic, services."],
+   def:[["IPv4","Attribue une adresse unique aux appareils et assure le routage."],["TCP","Transport fiable : toutes les données arrivent intactes et dans l'ordre."],["UDP","Transport rapide, sans vérification de réception (streaming, jeux en ligne)."],["ARP","Fait le lien entre une adresse IP (logique) et une adresse MAC (physique) sur un LAN."],["ICMP","Diagnostic et test de connectivité, notamment avec la commande ping."],["DNS","Traduit un nom de domaine (ex. google.fr) en adresse IP."],["SSH / Telnet","SSH : accès distant chiffré. Telnet : même usage, sans chiffrement."],["IMAP / POP / SMTP","IMAP synchronise les e-mails sur le serveur. POP les télécharge et les retire du serveur. SMTP envoie et achemine."],["FTP / SFTP","FTP transfère des fichiers sans chiffrement. SFTP le fait en chiffré via SSH."]],
+   ret:["TCP garantit la livraison, UDP privilégie la vitesse.","HTTPS est la version chiffrée de HTTP."]},
+  cards:[["Différence entre TCP et UDP ?","TCP est fiable et ordonné ; UDP est rapide mais sans vérification de réception."],["Quel protocole relie IP et MAC ?","ARP."],["À quoi sert ICMP ?","Diagnostiquer les erreurs et tester la connectivité (ping)."],["IMAP ou POP : lequel synchronise les mails sur le serveur ?","IMAP."],["Quel protocole de transfert de fichiers est chiffré ?","SFTP, qui s'appuie sur SSH."]],
+  quiz:[
+   Q("facile","Quel protocole relie une adresse IP à une adresse MAC sur un réseau local ?",["DNS","ARP","ICMP","SMTP"],1,"ARP fait ce lien entre IP et MAC."),
+   V("facile","UDP vérifie que toutes les données ont bien été reçues.",false,"C'est TCP qui vérifie la réception, UDP ne le fait pas."),
+   Q("facile","Quel protocole traduit un nom de domaine en adresse IP ?",["HTTP","DNS","FTP","TCP"],1,"Le DNS fait cette traduction."),
+   Q("intermédiaire","Quel protocole permet de tester la connectivité, par exemple avec ping ?",["ARP","ICMP","SMTP","IMAP"],1,"ping utilise ICMP."),
+   Q("intermédiaire","Quelle est la différence entre IMAP et POP ?",["IMAP synchronise les mails sur le serveur ; POP les télécharge sur un appareil","IMAP envoie les mails ; POP les reçoit","Les deux synchronisent les mails sur le serveur","Il n'y a aucune différence"],0,"IMAP garde les mails sur le serveur, POP les télécharge généralement."),
+   M("difficile","Quels protocoles assurent un échange chiffré ?",["Telnet","SSH","FTP","SFTP"],[1,3],"SSH et SFTP sont chiffrés. Telnet et FTP ne le sont pas.")
+  ]},
+ {id:"ip",title:"Adressage IPv4 et calcul de sous-réseau",src:"Document « Calcul IP » (192.168.64.138/26)",
+  fiche:{ess:["Pour 192.168.64.138/26 : masque 255.255.255.192, réseau 192.168.64.128, broadcast 192.168.64.191.","L'adresse 138 est bien comprise entre 128 et 191, donc elle appartient à ce réseau."],
+   def:[["Masque /26","26 bits à 1 puis 6 bits à 0 : 255.255.255.192."],["Adresse de réseau","Bits machine tous à 0 (192.168.64.128)."],["Adresse de broadcast","Bits machine tous à 1 (192.168.64.191)."],["Machines utilisables","2^(32 − 26) − 2 = 62 adresses."],["Plages privées","10.0.0.0/8 ; 172.16.0.0/12 ; 192.168.0.0/16."]],
+   ret:["Le bouclage local (localhost) correspond au bloc 127.0.0.0/8. Le document Calcul IP écrit /4 : il s'agit d'une erreur, la bonne valeur est /8.","Le réseau s'obtient par un ET entre l'IP et le masque."]},
+  cards:[["Quel est le masque /26 en décimal ?","255.255.255.192."],["Adresse réseau de 192.168.64.138/26 ?","192.168.64.128."],["Adresse de broadcast de 192.168.64.138/26 ?","192.168.64.191."],["Nombre de machines utilisables sur un /26 ?","62 (64 − 2)."],["Plage privée de classe A ?","10.0.0.0/8."]],
+  quiz:[
+   Q("facile","Quel est le masque décimal correspondant à /26 ?",["255.255.255.0","255.255.255.192","255.255.255.128","255.255.255.224"],1,"/26 = 26 bits à 1 : 255.255.255.192."),
+   Q("intermédiaire","Pour 192.168.64.138/26, quelle est l'adresse de broadcast ?",["192.168.64.127","192.168.64.191","192.168.64.255","192.168.64.128"],1,"Broadcast : les bits machine à 1, soit 192.168.64.191."),
+   Q("intermédiaire","Combien de machines peut-on adresser sur un /26 ?",["64","62","63","32"],1,"2^6 = 64, moins l'adresse réseau et le broadcast : 62."),
+   V("intermédiaire","L'adresse 192.168.64.138 appartient au réseau 192.168.64.128/26.",true,"128 < 138 < 191."),
+   Q("difficile","Pour 192.168.64.138/26, quelle est l'adresse de réseau ?",["192.168.64.0","192.168.64.128","192.168.64.138","192.168.64.191"],1,"Les bits machine passent à 0 : 192.168.64.128.")
+  ]}
+]},
+{id:"sys",name:"Systèmes",chapters:[
+ {id:"mbr",title:"Partitionnement : MBR et GPT",src:"Synthèse Systèmes Windows, §1.1",
+  fiche:{ess:["MBR est lié au BIOS, GPT à l'UEFI.","GPT est la norme moderne, indispensable au-delà de 2 To et pour Secure Boot."],
+   def:[["MBR","BIOS legacy. 4 partitions primaires max (ou 3 + 1 étendue). 2 To max. Table unique, non protégée."],["GPT","UEFI. 128 partitions. Taille théorique 9,4 Zo. Table dupliquée et contrôle CRC."]],
+   ret:["GPT est la norme moderne ; MBR ne subsiste que par compatibilité."]},
+  cards:[["Taille maximale d'un disque en MBR ?","2 To."],["Nombre de partitions maximum en GPT ?","128."],["Norme de partitionnement liée à l'UEFI ?","GPT."],["Que fait le CRC de la table GPT ?","Il contrôle l'intégrité de la table."],["Nombre de partitions primaires max en MBR ?","4."]],
+  quiz:[
+   Q("facile","Quelle table de partition est liée au BIOS legacy ?",["GPT","MBR","exFAT","NTFS"],1,"MBR est associé au BIOS."),
+   Q("intermédiaire","Quelle est la limite de taille d'un disque en MBR ?",["2 To","4 Go","16 Eio","9,4 Zo"],0,"MBR est limité à 2 To."),
+   V("intermédiaire","GPT ne possède aucune redondance de sa table de partitions.",false,"GPT duplique sa table et utilise un CRC."),
+   M("difficile","Quelles affirmations sur MBR sont exactes ?",["Il est associé au BIOS","Il supporte 128 partitions","Il peut contenir 4 partitions primaires au maximum","Il est recommandé pour Secure Boot"],[0,2],"MBR : BIOS et 4 partitions primaires max. Les 128 partitions et Secure Boot concernent GPT.")
+  ]},
+ {id:"fs",title:"Systèmes de fichiers",src:"Synthèse Systèmes Windows, §1.2",
+  fiche:{ess:["Un système de fichiers organise le stockage. On l'initialise en formatant une partition."],
+   def:[["FAT32","Universel mais limité : fichiers de 4 Go max, pas de droits fins, pas de journalisation."],["NTFS","Système Windows : journalisé, ACL fines, chiffrement EFS, quotas, gros fichiers."],["ext4","Système Linux : journalisé, performant, non lisible nativement par Windows."],["exFAT","Pour supports amovibles : compatible Linux et macOS, fichiers jusqu'à 16 Eio."]],
+   ret:["NTFS est le standard des disques système Windows.","FAT32 et exFAT servent surtout aux clés USB."]},
+  cards:[["Système standard des disques Windows ?","NTFS."],["Taille maximale d'un fichier en FAT32 ?","4 Go."],["Système Linux le plus répandu ?","ext4."],["Pourquoi exFAT pour une clé USB ?","Il est compatible Linux et macOS et n'a pas la limite de 4 Go."]],
+  quiz:[
+   Q("facile","Quel système de fichiers est le standard des disques système Windows ?",["FAT32","NTFS","ext4","exFAT"],1,"NTFS est le standard Windows."),
+   Q("intermédiaire","Quelle est la taille maximale d'un fichier en FAT32 ?",["2 Go","4 Go","16 Eio","illimitée"],1,"FAT32 est limité à 4 Go par fichier."),
+   V("intermédiaire","ext4 est lisible nativement par Windows.",false,"ext4 n'est pas lisible nativement sous Windows."),
+   M("intermédiaire","Quelles caractéristiques concernent NTFS ?",["Journalisation","ACL fines","Aucun droit d'accès","Chiffrement EFS"],[0,1,3],"NTFS est journalisé, a des ACL et le chiffrement EFS.")
+  ]},
+ {id:"mat",title:"Matériel : alimentation et connectique",src:"Synthèse Système – L'ordinateur",
+  fiche:{ess:["L'alimentation transforme la tension externe (~220 V) en tensions normalisées 3,3 V, 5 V et 12 V."],
+   def:[["Puissance","Détermine la consommation disponible pour les composants."],["Rendement (80+)","De 80+ à 80+ Titanium. Le rendement optimal est à mi-puissance."],["Interfaces","RJ45 ou Wi-Fi (réseau), USB, port série COM (RS232), port parallèle LPT, Bluetooth."],["Cartes d'extension","Les cartes graphiques utilisent un slot PCIe."]],
+   ret:["Le rendement d'une alimentation n'est pas maximal à pleine charge."]},
+  cards:[["Tensions normalisées fournies par l'alimentation ?","3,3 V, 5 V et 12 V."],["Quand le rendement d'une alimentation est-il optimal ?","À mi-puissance."],["Quel slot utilisent les cartes graphiques ?","PCIe."],["Nom du port parallèle ?","LPT."]],
+  quiz:[
+   Q("facile","Quelles tensions normalisées fournit l'alimentation ?",["3,3 V, 5 V et 12 V","1 V, 2 V et 3 V","110 V et 220 V","9 V, 12 V et 24 V"],0,"L'alimentation fournit 3,3 V, 5 V et 12 V."),
+   Q("intermédiaire","Quand une alimentation a-t-elle son rendement optimal ?",["À pleine puissance","À mi-puissance","À faible puissance","Jamais"],1,"Le rendement est optimal à mi-puissance."),
+   V("intermédiaire","La carte graphique utilise généralement un slot PCIe.",true,"Les cartes graphiques se branchent sur un slot PCIe."),
+   Q("difficile","Quel est le nom du port parallèle historique ?",["COM","LPT","RJ45","USB"],1,"Le port parallèle s'appelle LPT.")
+  ]}
+]},
+{id:"lin",name:"Linux",chapters:[
+ {id:"lin-droits",title:"Lire les droits rwx et la notation octale",src:"Cours « Linux 1 – Gestion des droits » (J.-L. Baptiste)",
+  fiche:{ess:["ls -l affiche d'abord le type (- pour un fichier, d pour un répertoire), puis trois blocs de droits dans l'ordre ugo : propriétaire, groupe, autres.","Un tiret à la place d'une lettre signifie que le droit n'est pas accordé. Exemple : rw-rw-rw- (on écrit parfois rwrwrwrw) correspond à 666."],
+   def:[["r (read)","Lire le contenu du fichier. Valeur 4."],["w (write)","Modifier le fichier. Valeur 2."],["x (execute)","Exécuter le fichier, programme ou script. Valeur 1."],["u, g, o, a","Propriétaire (user), groupe, autres (others), tous (all)."],["Colonnes de ls -l","Droits, nombre de liens, propriétaire, groupe propriétaire, taille, date, nom."],["Notation octale","rwx = 7, rw- = 6, r-x = 5, r-- = 4, --- = 0. Exemple : rwxr-xr-- = 754."]],
+   ret:["L'ordre des blocs est toujours ugo.","Dans rw-r--r--, le propriétaire peut écrire, les autres seulement lire : 644."]},
+  cards:[["Que vaut r en notation octale ?","4 (r = 4, w = 2, x = 1)."],["Valeur octale de rwxr-xr-- ?","754."],["Valeur octale de rw-rw-rw- ?","666."],["Quel bloc de droits correspond au groupe propriétaire ?","Le bloc du milieu (g)."],["Que signifie le premier caractère - dans -rw-r--r-- ?","Un fichier ordinaire (d désignerait un répertoire)."]],
+  quiz:[
+   Q("facile","Quelle valeur octale correspond à rw- ?",["4","5","6","7"],2,"rw- = 4 + 2 = 6."),
+   Q("intermédiaire","Que signifie rwxr-xr-- pour le propriétaire ?",["Lecture seule","Lecture, écriture et exécution","Écriture seule","Aucun droit"],1,"Le premier bloc rwx donne les trois droits au propriétaire."),
+   V("intermédiaire","rw-rw-rw- correspond à 666.",true,"Chaque bloc rw- vaut 6, soit 666."),
+   M("difficile","Quelles affirmations sur ls -l sont exactes ?",["La première colonne donne les droits","La troisième colonne donne le propriétaire","La quatrième colonne donne le groupe propriétaire","La deuxième colonne donne la taille du fichier"],[0,1,2],"Les trois premières colonnes sont les droits, le propriétaire et le groupe propriétaire. La deuxième colonne indique le nombre de liens, pas la taille."),
+   Q("intermédiaire","Quelle est la valeur octale de rwxr-xr--?",["744","754","755","764"],1,"rwx = 7, r-x = 5, r-- = 4 : 754.")
+  ]},
+ {id:"lin-chmod",title:"Modifier les droits avec chmod et umask",src:"Cours « Linux 1 – Gestion des droits » (J.-L. Baptiste)",
+  fiche:{ess:["chmod modifie les droits, soit en mode littéral (u, g, o, a avec +, - ou =), soit en mode numérique (octal).","chmod 666 fichier donne rw-rw-rw- ; chmod u+x script.sh ajoute l'exécution pour le propriétaire."],
+   def:[["Syntaxe","chmod [options] mode fichier"],["Mode littéral","chmod g-w f retire l'écriture au groupe. chmod o= f supprime tous les droits aux autres."],["Mode numérique","chmod 644 f donne rw-r--r--. Un premier chiffre optionnel concerne s et t."],["-R","Applique le changement à un dossier et à tout son contenu."],["umask","Masque de création par défaut. Avec umask 0022, un fichier créé en 666 devient rw-r--r--."],["Bits spéciaux","s (Set-UID, Set-GID) fait exécuter avec l'identité du propriétaire ou du groupe. t (sticky) conserve le code en mémoire."]],
+   ret:["Un programme propose ses droits (666 pour un fichier, 777 pour un exécutable), puis umask les réduit.","La vérification des droits se fait dans l'ordre ugo : la première correspondance s'applique."]},
+  cards:[["Commande pour obtenir rw-r--r-- ?","chmod 644 fichier."],["Que fait chmod g-w f ?","Retire le droit d'écriture au groupe."],["Que fait l'option -R ?","Applique le changement à tout le contenu d'un dossier."],["Droits d'un fichier créé en 666 avec umask 0022 ?","rw-r--r-- (644)."],["Que signifie le s dans rwsr--r-- ?","Set-UID : exécution avec l'UID du propriétaire."]],
+  quiz:[
+   Q("facile","Quelle commande donne rw-rw-rw- à un fichier ?",["chmod 644 f","chmod 666 f","chmod 777 f","chmod 600 f"],1,"666 correspond à rw-rw-rw-."),
+   Q("intermédiaire","Quel est l'effet de chmod u+x script.sh ?",["Ajoute l'exécution au propriétaire","Ajoute l'exécution à tout le monde","Retire l'exécution au propriétaire","Donne les droits au root"],0,"u+x ajoute x pour le propriétaire seulement."),
+   V("intermédiaire","L'option -R modifie les droits de façon récursive.",true,"Elle s'applique au dossier et à tout son contenu."),
+   Q("difficile","Quel umask transforme un fichier créé en 666 en rw-r--r-- ?",["0022","0002","0777","0644"],0,"666 moins 022 donne 644. Avec 0002 on obtiendrait rw-rw-r--."),
+   Q("difficile","Que signifie la lettre s dans le bloc u de rwsr--r-- ?",["Set-UID","Lecture seule","Sticky bit","Aucun droit"],0,"s dans le bloc utilisateur active Set-UID.")
+  ]},
+ {id:"lin-rep",title:"Droits sur les répertoires",src:"Cours « Linux 1 » ; TP « Linux répertoire partagé »",
+  fiche:{ess:["Sur un répertoire, r permet de lister les noms, x permet d'y entrer (cd), w permet de créer ou supprimer des entrées.","Sans x, on ne peut pas se déplacer dans le répertoire, même avec r."],
+   def:[["r sur un répertoire","Lister le contenu (ls)."],["x sur un répertoire","Entrer dedans (cd) et traverser son chemin."],["w sur un répertoire","Créer, renommer ou supprimer des entrées."],["Exemple du cours","Droits retirés sur temp puis x seul : on peut entrer dans temp, mais pas lister son contenu."]],
+   ret:["Pour un dossier partagé, les membres du groupe ont souvent besoin de r et x.","Le droit w sur un dossier permet de supprimer des fichiers, même ceux d'un autre utilisateur (sauf si le bit t est actif)."]},
+  cards:[["Que permet le droit r sur un dossier ?","Lister son contenu."],["Que permet le droit x sur un dossier ?","Entrer dedans avec cd."],["Droit nécessaire pour créer un fichier dans un dossier ?","w sur le dossier."],["Peut-on entrer dans un dossier avec r seul ?","Non, il faut aussi x."]],
+  quiz:[
+   Q("facile","Sans le droit x sur un répertoire, peut-on s'y déplacer avec cd ?",["Oui, toujours","Non","Seulement avec le droit r","Seulement avec le droit w"],1,"x est nécessaire pour entrer dans le répertoire."),
+   V("intermédiaire","Le droit r sur un répertoire permet de lister son contenu.",true,"r donne accès à la liste des noms."),
+   Q("intermédiaire","Quel droit faut-il pour créer un fichier dans un répertoire ?",["r","w","x","s"],1,"Créer une entrée demande w sur le répertoire."),
+   M("difficile","Quels droits permettent de lister puis d'entrer dans un répertoire ?",["r","w","x","s"],[0,2],"r pour lister, x pour entrer.")
+  ]},
+ {id:"lin-nav",title:"Navigation, chemins et liens",src:"TP Linux découverte ; TP Linux système d'exploitation ; TP Linux lien symbolique",
+  fiche:{ess:["pwd affiche le répertoire courant, ls liste le contenu, cd change de répertoire, mkdir crée un dossier.","Un chemin absolu part de la racine (/home/bob/tmp/fichier.txt). Un chemin relatif part du répertoire courant : depuis /home/bob, c'est tmp/fichier.txt."],
+   def:[["ln fichier lien","Lien dur : même inode, donc même contenu. Supprimer l'original ne supprime pas les données tant qu'un lien existe."],["ln -s cible lien","Lien symbolique : fichier qui pointe vers un chemin. Il ne fonctionne plus si la cible est supprimée."],["Inode","Numéro qui identifie les données d'un fichier."],["ls -al","Le nombre après les droits indique le nombre de liens durs vers l'inode."]],
+   ret:["Le chemin relatif dépend toujours du répertoire courant.","Pour vérifier un lien, comparer les numéros d'inode (ls -i)."]},
+  cards:[["Que fait pwd ?","Affiche le répertoire de travail."],["Chemin relatif vers /home/bob/tmp/fichier.txt depuis /home/bob ?","tmp/fichier.txt."],["Que partagent deux liens durs ?","Le même inode, donc le même contenu."],["Commande pour créer un lien symbolique 3.txt vers 4.txt ?","ln -s 4.txt 3.txt."],["Un lien symbolique casse-t-il si sa cible disparaît ?","Oui, il ne pointe plus vers rien."]],
+  quiz:[
+   Q("facile","Quelle commande affiche le répertoire de travail ?",["ls","pwd","cd","mkdir"],1,"pwd signifie print working directory."),
+   Q("intermédiaire","Si le répertoire courant est /home/bob, quel chemin relatif désigne /home/bob/tmp/fichier.txt ?",["tmp/fichier.txt","/tmp/fichier.txt","../tmp/fichier.txt","fichier.txt"],0,"Le chemin part de /home/bob, donc tmp/fichier.txt."),
+   Q("intermédiaire","Quel type de lien partage le même inode que le fichier original ?",["Lien dur (ln)","Lien symbolique (ln -s)","Aucun des deux","Les deux"],0,"Seul le lien dur partage l'inode."),
+   V("difficile","Un lien symbolique continue de fonctionner si sa cible est supprimée.",false,"Il pointe vers un chemin : sans cible, il est cassé.")
+  ]}
+]},
+{id:"win",name:"Windows et ligne de commande",chapters:[
+ {id:"cmd",title:"Chemins et commandes Windows",src:"Synthèse Systèmes Windows §2.7–2.8 ; TP Réseaux 02",
+  fiche:{ess:["cmd et PowerShell sont deux interpréteurs de commandes.","Un chemin absolu part de la racine (C:\\…). Un chemin relatif part du dossier courant."],
+   def:[["ipconfig /all","Affiche adresse MAC, adresse IPv4, masque, passerelle par défaut."],["arp -a","Affiche le cache ARP (correspondances IP / MAC)."],["netstat -abo","Associe une connexion au processus qui l'utilise (mode administrateur)."],["Équivalents Linux","ip address (ou ifconfig), ip route, nmcli device show."]],
+   ret:["Un chemin absolu fonctionne depuis n'importe quel dossier.","Le cache ARP explique la présence d'une adresse MAC déjà connue."]},
+  cards:[["Quelle commande affiche la configuration IP complète ?","ipconfig /all."],["Qu'est-ce qu'un chemin absolu ?","Un chemin qui part de la racine, par exemple C:\\Utilisateurs."],["Quelle commande affiche le cache ARP ?","arp -a."],["À quoi sert netstat -abo ?","Identifier le processus lié à une connexion."],["Équivalent Linux de ipconfig ?","ip address (ou ifconfig)."]],
+  quiz:[
+   Q("facile","Quelle commande Windows affiche la configuration IP complète ?",["ipconfig /all","ip route","arp -a","ping"],0,"ipconfig /all donne MAC, IPv4, masque et passerelle."),
+   Q("facile","Lequel est un chemin absolu ?",["..\\Documents","C:\\Utilisateurs\\Public","Documents\\photos",".\\fichier.txt"],1,"Un chemin absolu commence par la racine du lecteur."),
+   Q("intermédiaire","Quelle commande affiche le cache ARP ?",["ipconfig /release","arp -a","netstat -abo","nmcli"],1,"arp -a affiche le cache ARP."),
+   M("difficile","Quelles informations donne ipconfig /all ?",["Adresse MAC","Adresse IPv4","Passerelle par défaut","Contenu du cache ARP"],[0,1,2],"ipconfig /all donne MAC, IPv4 et passerelle. Le cache ARP s'affiche avec arp -a.")
+  ]}
+]}
+];
+
+/* ---------- ÉTAT ---------- */
+const fresh=()=>({xp:0,days:{},fiches:{},cards:{},best:{},mastered:{},seen:{},stats:{a:0,c:0},bySub:{},history:[],badges:{},flashXp:{},last:null,theme:null});
+let S=fresh(),FL=null,QZ=null,TAB="fiche",LVL="tous",CUR=null,ARMED=false;
+
+function load(){let raw={};try{raw=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}S=Object.assign(fresh(),raw)}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Stockage indisponible : la progression ne sera pas conservée.")}}
+
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=()=>ymd(new Date());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=ms=>{const m=Math.round(ms/60000);if(m<1)return Math.max(0,Math.round(ms/1000))+" s";if(m<60)return m+" min";return Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")+" min"};
+const sub=sid=>(S.bySub[sid]||={a:0,c:0,ms:0});
+const allCh=()=>DATA.flatMap(s=>s.chapters.map(c=>({...c,sid:s.id,sname:s.name})));
+const findCh=id=>allCh().find(c=>c.id===id);
+const level=()=>Math.floor(S.xp/100)+1;
+const streak=()=>{let n=0,d=new Date();if(!S.days[ymd(d)])d.setDate(d.getDate()-1);while(S.days[ymd(d)]){n++;d.setDate(d.getDate()-1)}return n};
+const totalMs=()=>Object.values(S.bySub).reduce((s,x)=>s+x.ms,0);
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2800)}
+function gainXp(n,msg){const lv=level();S.xp+=n;toast(msg||`+${n} XP`);if(level()>lv)setTimeout(()=>toast(`Niveau ${level()} débloqué !`),1800)}
+function touch(){const t=today();S.days[t]=(S.days[t]||0)+1;if(S.days[t]===5)gainXp(15,"Défi du jour accompli : +15 XP")}
+
+function chProgress(c){
+  const fiche=S.fiches[c.id]?1:0;
+  const acq=c.cards.filter((_,i)=>S.cards[`${c.id}-${i}`]?.r==="acquis").length/c.cards.length;
+  const best=(S.best[c.id]||0)/100;
+  return Math.round((fiche+acq+best)/3*100);
+}
+const subProgress=sid=>{const cs=allCh().filter(c=>c.sid===sid);return Math.round(cs.reduce((s,c)=>s+chProgress(c),0)/cs.length)};
+const overall=()=>{const cs=allCh();return Math.round(cs.reduce((s,c)=>s+chProgress(c),0)/cs.length)};
+
+const BADGES=[
+ {id:"premier",n:"Premier pas",d:"Terminer son premier exercice",ok:()=>S.stats.a>=1},
+ {id:"serie",n:"Série parfaite",d:"Obtenir 100 % à un quiz",ok:()=>S.history.some(h=>h.k==="quiz"&&h.s===h.n)},
+ {id:"machine",n:"Machine à réviser",d:"Réaliser 10 exercices",ok:()=>S.stats.a>=10},
+ {id:"persev",n:"Persévérant",d:"Réviser 7 jours consécutifs",ok:()=>streak()>=7},
+ {id:"expert",n:"Expert",d:"Maîtriser un chapitre à 100 %",ok:()=>allCh().some(c=>chProgress(c)===100)}
+];
+function checkBadges(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.ok()){S.badges[b.id]=today();S.xp+=25;toast(`Badge débloqué : ${b.n} (+25 XP)`)}})}
+
+function applyTheme(){document.documentElement.dataset.theme=S.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+
+/* ---------- RENDU COMMUN ---------- */
+const chart=()=>{const out=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);out.push([x.getDate(),S.days[ymd(x)]||0])}const max=Math.max(5,...out.map(o=>o[1]));
+ return `<div class="chart" role="img" aria-label="Activités des 14 derniers jours">${out.map(([l,v])=>`<div style="height:${Math.max(3,v/max*100)}%" title="${v} activité(s)"><span>${l}</span></div>`).join("")}</div>`};
+
+function vDash(){
+  const chs=allCh(),acc=S.stats.a?Math.round(S.stats.c/S.stats.a*100):0,into=S.xp%100;
+  const cont=findCh(S.last)||chs.find(c=>chProgress(c)<100)||chs[0];
+  const todo=[...chs].sort((a,b)=>(S.seen[a.id]?1:0)-(S.seen[b.id]?1:0)||chProgress(a)-chProgress(b)).slice(0,3);
+  const why=c=>!S.seen[c.id]?"Jamais travaillé":S.best[c.id]!==undefined&&S.best[c.id]<60?`Quiz à ${S.best[c.id]} %, à retravailler`:`Progression ${chProgress(c)} %`;
+  return `<h1>Bonjour, prêt à réviser ?</h1>
+  <p class="lead">Tout le contenu provient des cours fournis. Votre progression est calculée à partir de vos activités réelles.</p>
+  <div class="grid">
+   <div class="card"><div class="v">${DATA.length}</div><div class="l">Matières</div></div>
+   <div class="card"><div class="v">${chs.length}</div><div class="l">Chapitres</div></div>
+   <div class="card"><div class="v">${S.stats.a}</div><div class="l">Exercices réalisés</div></div>
+   <div class="card"><div class="v">${acc} %</div><div class="l">Taux de réussite</div></div>
+   <div class="card"><div class="v">${fmt(totalMs())}</div><div class="l">Temps de révision</div></div>
+   <div class="card"><div class="v">${S.xp} XP</div><div class="l">Niveau ${level()}</div><div class="bar"><i style="width:${into}%"></i></div></div>
+   <div class="card"><div class="v">${streak()} j</div><div class="l">Série de jours</div></div>
+  </div>
+  <div class="sec card"><h3 style="margin-top:0">Progression générale : ${overall()} %</h3><div class="bar"><i style="width:${overall()}%"></i></div></div>
+  <div class="sec"><h2>Activité des 14 derniers jours</h2>${chart()}</div>
+  <div class="sec card"><h2>Reprendre mes révisions</h2><p class="lead" style="margin-bottom:12px">${esc(cont.title)}</p><a class="btn" href="#/chapitre/${cont.id}">Reprendre</a></div>
+  <div class="sec"><h2>Que réviser aujourd'hui ?</h2><p class="lead">Chapitres sélectionnés selon les jamais travaillés, puis par progression la plus faible.</p>
+   ${todo.map(c=>`<a class="ch" href="#/chapitre/${c.id}"><span><b>${esc(c.title)}</b><br><span class="l">${esc(c.sname)} · ${why(c)}</span></span><span class="pct">${chProgress(c)} %</span></a>`).join("")}
+  </div>`;
+}
+
+function vMatieres(){
+  return `<h1>Matières</h1><p class="lead">Chaque chapitre contient une fiche, des cartes mémoire et un quiz.</p>
+  <input id="q" class="search" type="search" placeholder="Rechercher une matière ou un chapitre" aria-label="Rechercher">
+  <div id="list">${DATA.map(s=>`<div class="sec"><h2>${esc(s.name)} <span class="l">· ${subProgress(s.id)} %</span></h2>
+   ${s.chapters.map(c=>`<a class="ch" data-t="${esc((c.title+" "+s.name).toLowerCase())}" href="#/chapitre/${c.id}"><span><b>${esc(c.title)}</b><div class="bar" style="width:220px;max-width:60vw"><i style="width:${chProgress(c)}%"></i></div></span><span class="pct">${chProgress(c)} %</span></a>`).join("")}
+  </div>`).join("")}</div>
+  <p class="empty" id="none" hidden>Aucun résultat.</p>`;
+}
+
+function vChapitre(id){
+  const c=findCh(id);
+  if(!c){location.hash="#/matieres";return ""}
+  if(CUR!==id){CUR=id;TAB="fiche";FL=null;QZ=null;LVL="tous"}
+  S.last=id;S.seen[id]=1;save();
+  const tabs=[["fiche","Fiche"],["cartes","Cartes mémoire"],["quiz","Quiz"]];
+  let body="";
+  if(TAB==="fiche"){
+    body=`<div class="card"><h2>L'essentiel</h2><ul class="k">${c.fiche.ess.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+    <h3>Définitions et repères</h3><dl>${c.fiche.def.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join("")}</dl>
+    <h3>À retenir absolument</h3><ul class="k">${c.fiche.ret.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+    <div class="row" style="margin-top:14px"><button class="btn ${S.fiches[id]?"ghost":""}" data-act="fiche">${S.fiches[id]?"Apprise ✓ (annuler)":"Marquer comme apprise"}</button><span class="l">+5 XP une seule fois</span></div>`;
+  }else if(TAB==="cartes"){
+    body=vCartes(c);
+  }else{
+    body=vQuiz(c);
+  }
+  return `<div class="l"><a href="#/matieres">Matières</a> / ${esc(c.sname)}</div>
+  <h1>${esc(c.title)}</h1><p class="lead">Source : ${esc(c.src)}</p>
+  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" class="${TAB===k?"on":""}" data-act="tab" data-v="${k}">${l}</button>`).join("")}</div>
+  ${body}`;
+}
+
+function vCartes(c){
+  if(!FL||FL.cid!==c.id){
+    const rk=i=>S.cards[`${c.id}-${i}`]?.r||"nouvelle";
+    const cnt=k=>c.cards.filter((_,i)=>rk(i)===k).length;
+    return `<div class="card"><p>${c.cards.length} cartes : ${cnt("revoir")} à revoir, ${cnt("moyen")} moyennes, ${cnt("acquis")} acquises, ${cnt("nouvelle")} nouvelles.</p>
+    <p class="l">La session commence par les cartes à revoir.</p><button class="btn" data-act="startcards">Commencer la session</button></div>`;
+  }
+  if(FL.i>=FL.q.length){
+    if(!FL.saved){FL.saved=1;const ms=Date.now()-FL.t0;sub(c.sid).ms+=ms;S.history.unshift({d:today(),k:"cartes",c:c.id,n:FL.q.length,ms});S.history=S.history.slice(0,50);save()}
+    return `<div class="card"><h2>Session terminée</h2><p>${FL.q.length} carte(s) travaillée(s).</p><div class="row"><button class="btn" data-act="startcards">Nouvelle session</button><button class="btn ghost" data-act="tab" data-v="quiz">Passer au quiz</button></div></div>`;
+  }
+  const i=FL.q[FL.i],[front,back]=c.cards[i];
+  return `<p class="l">Carte ${FL.i+1} / ${FL.q.length}</p>
+  <div class="card flash" data-act="flip" role="button" tabindex="0" aria-label="Retourner la carte">${FL.flip?esc(back):esc(front)}</div>
+  <div class="row" style="justify-content:center;margin-top:14px">${!FL.flip?`<button class="btn" data-act="flip">Retourner</button>`:
+   `<button class="btn ghost" data-act="rate" data-r="revoir">À revoir</button><button class="btn ghost" data-act="rate" data-r="moyen">Moyen</button><button class="btn" data-act="rate" data-r="acquis">Acquis</button>`}</div>`;
+}
+
+function vQuiz(c){
+  if(!QZ||QZ.cid!==c.id){
+    const best=S.best[c.id];
+    return `<div class="card"><h3 style="margin-top:0">Niveau de difficulté</h3><div class="chips">${["tous","facile","intermédiaire","difficile","expert"].map(l=>`<button class="chip ${LVL===l?"on":""}" data-act="lvl" data-v="${l}">${l[0].toUpperCase()+l.slice(1)}</button>`).join("")}</div>
+    <p class="l" style="margin-top:12px">${c.quiz.filter(q=>LVL==="tous"||q[0]===LVL).length} question(s). ${best!==undefined?`Meilleur score : ${best} %.`:"Pas encore tenté."}</p>
+    <button class="btn" data-act="startquiz">Commencer le quiz</button></div>`;
+  }
+  if(QZ.done){
+    const msg=QZ.pct>=80?"Très solide.":QZ.pct>=50?"À consolider.":"Revoir la fiche avant de recommencer.";
+    return `<div class="card"><h2>Score : ${QZ.score} / ${QZ.qs.length} (${QZ.pct} %)</h2><p>${msg}</p>
+    <div class="row"><button class="btn" data-act="startquiz">Recommencer</button><button class="btn ghost" data-act="tab" data-v="cartes">Revoir les cartes</button><button class="btn ghost" data-act="quitquiz">Quitter</button></div></div>`;
+  }
+  const q=QZ.qs[QZ.i],good=Array.isArray(q.a)?q.a:[q.a];
+  const cls=j=>!QZ.locked?(q.t==="multi"&&QZ.sel.includes(j)?"on":""):(good.includes(j)?"ok":QZ.sel.includes(j)?"ko":"");
+  const act=j=>q.t==="multi"?`data-act="tog" data-i="${j}"`:`data-act="ans" data-i="${j}"`;
+  return `<p class="l">Question ${QZ.i+1} / ${QZ.qs.length} · <span class="tag">${q[0]}</span></p>
+  <h2>${esc(q[2])}</h2>
+  ${q.t==="multi"?'<p class="l">Plusieurs bonnes réponses possibles.</p>':""}
+  ${q[3].map((o,j)=>`<button class="opt ${cls(j)}" ${act(j)} ${QZ.locked?"disabled":""}>${esc(o)}</button>`).join("")}
+  ${q.t==="multi"&&!QZ.locked?`<button class="btn" style="margin-top:10px" data-act="valid" ${QZ.sel.length?"":"disabled"}>Valider</button>`:""}
+  ${QZ.locked?`<div class="feed"><b>${QZ.ok?"Bonne réponse !":"Ce n'est pas la bonne réponse."}</b><p style="margin:6px 0 0">Bonne(s) réponse(s) : ${good.map(j=>esc(q[3][j])).join(" ; ")}</p><p style="margin:6px 0 0;color:var(--muted)">${esc(q[5])}</p></div>
+  <button class="btn" style="margin-top:12px" data-act="next">${QZ.i+1>=QZ.qs.length?"Voir le score":"Question suivante"}</button>`:""}`;
+}
+
+function vStats(){
+  const cs=allCh(),bad=S.stats.a-S.stats.c,acc=S.stats.a?Math.round(S.stats.c/S.stats.a*100):0;
+  const strong=cs.filter(c=>S.best[c.id]>=80),weak=cs.filter(c=>S.best[c.id]!==undefined&&S.best[c.id]<60),unseen=cs.filter(c=>!S.seen[c.id]);
+  const li=arr=>arr.length?arr.map(c=>`<li>${esc(c.title)}</li>`).join(""):`<li class="l">Aucun pour l'instant</li>`;
+  return `<h1>Statistiques</h1><p class="lead">Calculées uniquement à partir de vos activités enregistrées sur cet appareil.</p>
+  <div class="grid">
+   <div class="card"><div class="v">${overall()} %</div><div class="l">Progression globale</div></div>
+   <div class="card"><div class="v">${S.stats.c}</div><div class="l">Bonnes réponses</div></div>
+   <div class="card"><div class="v">${bad}</div><div class="l">Mauvaises réponses</div></div>
+   <div class="card"><div class="v">${acc} %</div><div class="l">Taux de réussite</div></div>
+  </div>
+  <div class="sec card"><h2>Par matière</h2><table><tr><th>Matière</th><th>Progression</th><th>Réussite</th><th>Temps</th></tr>
+  ${DATA.map(s=>{const b=S.bySub[s.id]||{a:0,c:0,ms:0};return `<tr><td>${esc(s.name)}</td><td>${subProgress(s.id)} %</td><td>${b.a?Math.round(b.c/b.a*100)+" %":"–"}</td><td>${fmt(b.ms)}</td></tr>`}).join("")}</table></div>
+  <div class="sec"><h2>Progression par chapitre</h2>${cs.map(c=>`<a class="ch" href="#/chapitre/${c.id}"><span><b>${esc(c.title)}</b><div class="bar" style="width:260px;max-width:60vw"><i style="width:${chProgress(c)}%"></i></div></span><span class="pct">${chProgress(c)} %</span></a>`).join("")}</div>
+  <div class="sec grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+   <div class="card"><h3 style="margin-top:0">Points forts</h3><ul class="k">${li(strong)}</ul></div>
+   <div class="card"><h3 style="margin-top:0">Notions à retravailler</h3><ul class="k">${li(weak)}</ul></div>
+   <div class="card"><h3 style="margin-top:0">Jamais travaillés</h3><ul class="k">${li(unseen)}</ul></div>
+  </div>
+  <div class="sec"><h2>Activité des 14 derniers jours</h2>${chart()}</div>
+  <div class="sec card"><h2>Historique des sessions</h2>${S.history.length?`<table><tr><th>Date</th><th>Type</th><th>Chapitre</th><th>Résultat</th><th>Durée</th></tr>${S.history.slice(0,15).map(h=>`<tr><td>${h.d}</td><td>${h.k==="quiz"?"Quiz":"Cartes"}</td><td>${esc(findCh(h.c)?.title||"")}</td><td>${h.k==="quiz"?h.s+" / "+h.n:h.n+" carte(s)"}</td><td>${fmt(h.ms)}</td></tr>`).join("")}</table>`:`<p class="empty">Aucune session pour l'instant.</p>`}</div>`;
+}
+
+function vRec(){
+  const into=S.xp%100,t=S.days[today()]||0;
+  return `<h1>Récompenses</h1><p class="lead">Niveau ${level()} · ${S.xp} XP au total</p>
+  <div class="card"><div class="bar"><i style="width:${into}%"></i></div><p class="l">${100-into} XP avant le niveau ${level()+1}.</p></div>
+  <div class="sec"><h2>Défi du jour</h2><div class="card"><p>Réaliser 5 activités aujourd'hui : ${Math.min(t,5)} / 5</p><div class="bar"><i style="width:${Math.min(t,5)/5*100}%"></i></div><p class="l">+15 XP une fois par jour.</p></div></div>
+  <div class="sec"><h2>Badges</h2><div class="badges">${BADGES.map(b=>`<div class="card badge ${S.badges[b.id]?"":"lock"}"><div class="ic">${S.badges[b.id]?"✓":"·"}</div><b>${b.n}</b><p class="l" style="margin:4px 0 0">${b.d}</p>${S.badges[b.id]?`<p class="l" style="margin:4px 0 0">Obtenu le ${S.badges[b.id]}</p>`:""}</div>`).join("")}</div></div>
+  <div class="sec card"><h2>Comment on gagne des XP</h2><ul class="k">
+   <li>+10 XP pour la première bonne réponse à chaque question. Une question déjà maîtrisée ne rapporte plus d'XP.</li>
+   <li>+5 XP de bonus à partir de 3 bonnes réponses d'affilée.</li>
+   <li>+2 XP quand une carte passe à « Acquis » (20 XP maximum par jour).</li>
+   <li>+5 XP pour une fiche marquée comme apprise (une fois), +15 XP pour le défi du jour, +25 XP par badge.</li></ul></div>`;
+}
+
+function vReglages(){
+  return `<h1>Paramètres</h1><p class="lead">Les données sont stockées dans ce navigateur uniquement. Elles ne sont pas synchronisées entre appareils.</p>
+  <div class="card"><h3 style="margin-top:0">Thème</h3><div class="row">
+   <button class="btn ${document.documentElement.dataset.theme==="light"?"":"ghost"}" data-act="theme" data-v="light">Clair</button>
+   <button class="btn ${document.documentElement.dataset.theme==="dark"?"":"ghost"}" data-act="theme" data-v="dark">Sombre</button></div></div>
+  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Réinitialiser la progression</h3><p class="l">Efface XP, badges, statistiques et historique sur cet appareil.</p>
+   <button class="btn ${ARMED?"":"ghost"}" data-act="reset">${ARMED?"Confirmer la réinitialisation":"Réinitialiser"}</button></div>`;
+}
+
+/* ---------- ACTIONS ---------- */
+function startFlash(c){
+  const idx=c.cards.map((_,i)=>i),r=i=>{const x=S.cards[`${c.id}-${i}`]?.r;return x==="revoir"?0:x==="moyen"?2:x==="acquis"?3:1};
+  idx.sort((a,b)=>r(a)-r(b));
+  FL={cid:c.id,q:idx,i:0,flip:false,t0:Date.now(),saved:0};
+}
+function rate(r){
+  const c=findCh(FL.cid),i=FL.q[FL.i],key=`${c.id}-${i}`,prev=S.cards[key]?.r;
+  S.cards[key]={r,n:(S.cards[key]?.n||0)+1};
+  if(r==="acquis"&&prev!=="acquis"){const t=today();S.flashXp[t]=S.flashXp[t]||0;if(S.flashXp[t]<20){S.flashXp[t]+=2;gainXp(2)}}
+  FL.i++;FL.flip=false;touch();checkBadges();save();
+}
+function startQuiz(c){
+  const qs=c.quiz.map((q,j)=>({...q,k:`${c.id}-q${j}`,l:q[0],t:q[1],q:q[2],o:q[3],a:q[4],e:q[5]})).filter(q=>LVL==="tous"||q.l===LVL);
+  if(!qs.length){toast("Aucune question à ce niveau.");return}
+  QZ={cid:c.id,qs,i:0,score:0,sel:[],locked:false,ok:false,combo:0,t0:Date.now(),done:false,pct:0};
+}
+function submit(sel){
+  const q=QZ.qs[QZ.i];if(QZ.locked||!sel.length)return;
+  const good=Array.isArray(q.a)?q.a:[q.a];
+  const ok=sel.length===good.length&&sel.every(x=>good.includes(x));
+  QZ.locked=true;QZ.ok=ok;QZ.sel=sel;
+  const b=sub(findCh(QZ.cid).sid);S.stats.a++;b.a++;
+  if(ok){QZ.score++;QZ.combo++;S.stats.c++;b.c++}else QZ.combo=0;
+  if(ok&&!S.mastered[q.k]){S.mastered[q.k]=1;gainXp(10+(QZ.combo>=3?5:0))}
+  touch();checkBadges();save();
+}
+function nextQ(){
+  QZ.i++;QZ.sel=[];QZ.locked=false;QZ.ok=false;
+  if(QZ.i>=QZ.qs.length){
+    QZ.done=true;QZ.pct=Math.round(QZ.score/QZ.qs.length*100);
+    S.best[QZ.cid]=Math.max(S.best[QZ.cid]||0,QZ.pct);
+    const ms=Date.now()-QZ.t0;sub(findCh(QZ.cid).sid).ms+=ms;
+    S.history.unshift({d:today(),k:"quiz",c:QZ.cid,s:QZ.score,n:QZ.qs.length,ms});S.history=S.history.slice(0,50);
+    checkBadges();save();
+  }
+}
+
+document.getElementById("view").addEventListener("click",e=>{
+  const t=e.target.closest("[data-act]");if(!t)return;const d=t.dataset,c=CUR&&findCh(CUR);
+  document.querySelectorAll("#view input[data-k]").forEach(el=>IPV[el.dataset.k]=el.value);
+  switch(d.act){
+    case "fiche":if(!S.fiches[CUR]){S.fiches[CUR]=1;gainXp(5,"Fiche apprise : +5 XP")}else delete S.fiches[CUR];save();break;
+    case "tab":TAB=d.v;break;
+    case "startcards":startFlash(c);break;
+    case "flip":if(FL)FL.flip=!FL.flip;break;
+    case "rate":rate(d.r);break;
+    case "lvl":LVL=d.v;break;
+    case "startquiz":startQuiz(c);break;
+    case "ans":submit([+d.i]);break;
+    case "tog":if(!QZ.locked){const j=+d.i,k=QZ.sel.indexOf(j);k>=0?QZ.sel.splice(k,1):QZ.sel.push(j)}break;
+    case "valid":submit(QZ.sel.slice());break;
+    case "next":nextQ();break;
+    case "quitquiz":QZ=null;break;
+    case "ipcheck":IPCHK=true;break;
+    case "ipreset":Object.keys(IPV).filter(k=>k[0]==="e").forEach(k=>delete IPV[k]);IPCHK=false;break;
+    case "theme":S.theme=d.v;applyTheme();save();break;
+    case "reset":if(!ARMED){ARMED=true}else{S=fresh();ARMED=false;FL=null;QZ=null;CUR=null;applyTheme();save();toast("Progression réinitialisée")}break;
+  }
+  render();
+});
+document.getElementById("view").addEventListener("input",e=>{
+  if(e.target.id!=="q")return;
+  const v=e.target.value.trim().toLowerCase();let n=0;
+  document.querySelectorAll("#list [data-t]").forEach(el=>{const ok=!v||el.dataset.t.includes(v);el.style.display=ok?"":"none";if(ok)n++});
+  document.getElementById("none").hidden=n>0;
+});
+
+/* ---------- CALCUL IP ---------- */
+const IP_EX=[["192.168.1.37",24],["10.0.5.200",16],["172.16.40.9",20],["192.168.64.138",26],["192.168.10.130",27],["10.10.10.10",30],["172.20.5.77",22],["192.168.100.1",29]];
+const IPV={};let IPCHK=false;
+const ipToInt=s=>s.split(".").reduce((a,o)=>((a<<8)|(+o))>>>0,0);
+const intToIp=n=>[24,16,8,0].map(k=>(n>>>k)&255).join(".");
+const ipBin=s=>s.split(".").map(o=>(+o).toString(2).padStart(8,"0")).join(".");
+function ipCalc(ip,p){
+  if(!/^\d{1,3}(\.\d{1,3}){3}$/.test(ip)||!ip.split(".").every(o=>+o<=255)||!Number.isInteger(p)||p<8||p>30)return null;
+  const mask=(0xFFFFFFFF<<(32-p))>>>0,net=(ipToInt(ip)&mask)>>>0,bc=(net|(~mask>>>0))>>>0;
+  return {mask:intToIp(mask),net:intToIp(net),bc:intToIp(bc),hosts:2**(32-p)-2,first:intToIp(net+1),last:intToIp(bc-1),ipBin:ipBin(ip),maskBin:ipBin(intToIp(mask)),netBin:ipBin(intToIp(net)),bcBin:ipBin(intToIp(bc))};
+}
+function vIp(){
+  if(IPV["c-ip"]===undefined){IPV["c-ip"]="192.168.64.138";IPV["c-p"]="26"}
+  const c=ipCalc((IPV["c-ip"]||"").trim(),+IPV["c-p"]);
+  const res=c?`<table><tr><th>Élément</th><th>Décimal</th><th>Binaire</th></tr>
+   <tr><td>IP</td><td>${esc(IPV["c-ip"].trim())}</td><td><code>${c.ipBin}</code></td></tr>
+   <tr><td>Masque /${esc(IPV["c-p"])}</td><td>${c.mask}</td><td><code>${c.maskBin}</code></td></tr>
+   <tr><td>Réseau</td><td>${c.net}</td><td><code>${c.netBin}</code></td></tr>
+   <tr><td>Broadcast</td><td>${c.bc}</td><td><code>${c.bcBin}</code></td></tr>
+   <tr><td>Machines utilisables</td><td colspan="2">${c.hosts} (de ${c.first} à ${c.last})</td></tr></table>`
+   :`<p class="empty">Saisissez une IPv4 valide et un préfixe entre /8 et /30.</p>`;
+  const ok=(e,f)=>{const x=ipCalc(IP_EX[e][0],IP_EX[e][1]);return {mask:"/"+IP_EX[e][1]+" → "+x.mask,net:x.net,bc:x.bc,hosts:String(x.hosts)}[f]};
+  const keys=["mask","net","bc","hosts"],labels={mask:"Masque (décimal)",net:"Adresse réseau",bc:"Broadcast",hosts:"Machines utilisables"};
+  let score=0,total=IP_EX.length*4;
+  const rows=IP_EX.map(([ip,p],e)=>{
+    const x=ipCalc(ip,p);
+    const cells=keys.map(f=>{
+      const val=(IPV[`e${e}-${f}`]||"").trim();
+      const exp=f==="mask"?x.mask:f==="net"?x.net:f==="bc"?x.bc:String(x.hosts);
+      const good=val===exp;if(IPCHK&&good)score++;
+      const cls=IPCHK?(good?"ok":"ko"):"";
+      return `<label class="l">${labels[f]}<input class="ipin ${cls}" data-k="e${e}-${f}" value="${esc(IPV[`e${e}-${f}`]||"")}" autocomplete="off" ${f==="mask"?'placeholder="255.255.255.0"':""}></label>`;
+    }).join("");
+    const corr=IPCHK?`<div class="feed"><b>Correction</b><p style="margin:6px 0 0">Masque ${x.mask} · Réseau ${x.net} · Broadcast ${x.bc} · ${x.hosts} machines</p>
+     <p class="l" style="margin:6px 0 0"><code>IP ${x.ipBin}</code><br><code>Masque ${x.maskBin}</code><br><code>Réseau ${x.netBin}</code><br><code>Broadcast ${x.bcBin}</code></p></div>`:"";
+    return `<div class="card" style="margin-bottom:12px"><h3 style="margin-top:0">${esc(ip)}/${p}</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${cells}</div>${corr}</div>`;
+  }).join("");
+  return `<h1>Calcul IP</h1><p class="lead">Méthode tirée du document « Calcul IP » (exemple 192.168.64.138/26). Préfixe /n : n bits à 1 pour le masque.</p>
+  <div class="sec card"><h2>Méthode en 7 étapes</h2><ol class="k">
+   <li><b>Masque en binaire</b> : /26 = 26 « 1 » puis 6 « 0 ».</li>
+   <li><b>Masque en décimal</b> : chaque octet converti, 11111111 = 255, 11000000 = 192.</li>
+   <li><b>IP en binaire</b> : chaque octet converti sur 8 bits.</li>
+   <li><b>Broadcast</b> : garder les bits réseau (là où le masque vaut 1), mettre tous les bits machine à 1.</li>
+   <li><b>Réseau</b> : mêmes bits réseau, tous les bits machine à 0.</li>
+   <li><b>Machines</b> : 2^(32 − n) − 2, on retire l'adresse réseau et le broadcast. Pour /26 : 64 − 2 = 62.</li>
+   <li><b>Contrôle</b> : l'IP doit être comprise entre réseau et broadcast (128 &lt; 138 &lt; 191).</li></ol></div>
+  <div class="sec card"><h2>Calculatrice</h2><div class="row">
+   <label class="l">Adresse IPv4<input class="ipin" data-k="c-ip" value="${esc(IPV["c-ip"])}" autocomplete="off"></label>
+   <label class="l">Préfixe /<input class="ipin" style="width:90px" data-k="c-p" value="${esc(IPV["c-p"])}" autocomplete="off"></label>
+   <button class="btn" data-act="ipcalc">Calculer</button></div>
+   <div style="margin-top:14px">${res}</div></div>
+  <div class="sec"><h2>Exercices</h2><p class="lead">Complétez les quatre champs, puis vérifiez. Les adresses réseau et broadcast sont en décimal, les masques aussi.</p>
+   ${rows}
+   <div class="row"><button class="btn" data-act="ipcheck">Vérifier</button><button class="btn ghost" data-act="ipreset">Recommencer</button>${IPCHK?`<span><b>Score : ${score} / ${total}</b></span>`:""}</div></div>`;
+}
+
+/* ---------- ROUTEUR ---------- */
+function render(){
+  const [p,arg]=(location.hash||"#/").slice(2).split("/");
+  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.p===(p==="chapitre"?"matieres":(p||""))));
+  let html;
+  if(p==="matieres")html=vMatieres();
+  else if(p==="chapitre")html=vChapitre(arg);
+  else if(p==="stats")html=vStats();
+  else if(p==="recompenses")html=vRec();
+  else if(p==="reglages")html=vReglages();
+  else if(p==="calcul-ip")html=vIp();
+  else html=vDash();
+  if(p!=="reglages")ARMED=false;
+  document.getElementById("view").innerHTML=html;
+  document.getElementById("streakSide").textContent=`Série : ${streak()} jour(s) · Niveau ${level()}`;
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",render);
+load();applyTheme();render();
+</script>
+</body>
+</html>

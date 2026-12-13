@@ -1,0 +1,150 @@
+:root,
+:root[data-theme="dark"],
+:root:not([data-theme="light"]) {
+  color-scheme: dark !important;
+  --hub-bg: #080d18;
+  --hub-surface: #101a2a;
+  --hub-text: #e8f2ff;
+  --hub-muted: #9aacc2;
+  --hub-border: #26374c;
+  --hub-cyan: #5de1ff;
+  --hub-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+  --hub-sans: Inter, "Segoe UI", system-ui, sans-serif;
+  --bg: #080d18 !important;
+  --surface: #101a2a !important;
+  --text: #e8f2ff !important;
+  --ink: #e8f2ff !important;
+  --muted: #9aacc2 !important;
+  --ink-soft: #9aacc2 !important;
+  --border: #26374c !important;
+  --line: #26374c !important;
+  --line-soft: #1b2a3d !important;
+  --accent: #5de1ff !important;
+  --accent-soft: #142a3b !important;
+  --paper: #080d18 !important;
+  --paper-2: #101a2a !important;
+  --card: #101a2a !important;
+  --code-bg: #0a1220 !important;
+  --ok: #73e5b3 !important;
+  --good: #73e5b3 !important;
+  --good-bg: #12352d !important;
+  --bad: #ff8291 !important;
+  --bad-bg: #351c2a !important;
+  --warn: #ffc96b !important;
+  --ko: #ff8291 !important;
+  --shadow: rgba(0, 0, 0, .35) !important;
+}
+
+html { background: #080d18 !important; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  background-color: #080d18 !important;
+  color: #e8f2ff !important;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif !important;
+}
+h1, h2, h3, h4 { font-family: Inter, "Segoe UI", system-ui, sans-serif !important; }
+a { color: #5de1ff; }
+button, input, select, textarea { font-family: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid #5de1ff !important;
+  outline-offset: 3px;
+}
+
+/* Shared entry point back to the revision hub. */
+.revision-hub-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 8px 12px !important;
+  border: 1px solid #26374c !important;
+  border-radius: 999px !important;
+  background: rgba(16, 26, 42, .88) !important;
+  color: #5de1ff !important;
+  font: 600 12px/1.3 Inter, "Segoe UI", system-ui, sans-serif !important;
+  text-decoration: none !important;
+  box-shadow: 0 0 18px rgba(93, 225, 255, .06);
+}
+.revision-hub-link:hover { border-color: #5de1ff !important; background: #142a3b !important; }
+
+/* Vocabulary trainer */
+body:has(.wrap) { background-image: radial-gradient(ellipse at 50% 0, rgba(30, 75, 110, .26), transparent 58%) !important; }
+.wrap { max-width: 980px !important; }
+.wrap > header.top {
+  align-items: center !important;
+  border-bottom-color: #26374c !important;
+  background: transparent !important;
+}
+.wrap .brand .mark { border-color: #26374c !important; border-radius: 9px !important; color: #5de1ff !important; }
+.wrap .tabs { border-color: #26374c !important; }
+.wrap .tabs button { color: #9aacc2 !important; }
+.wrap .tabs button.active { color: #e8f2ff !important; border-bottom-color: #5de1ff !important; }
+.wrap .card-stage, .wrap .quiz-question, .wrap .options, .wrap .done-msg {
+  border-color: #26374c !important;
+  background-color: #101a2a !important;
+  color: #e8f2ff !important;
+}
+.wrap .face { border-color: #31475f !important; background: linear-gradient(145deg, #142238, #0d1726) !important; color: #e8f2ff !important; }
+.wrap .pill, .wrap .opt, .wrap select, .wrap input[type="search"] {
+  border-color: #31475f !important;
+  border-radius: 11px !important;
+  background-color: #101a2a !important;
+  color: #e8f2ff !important;
+}
+.wrap .pill.good { border-color: rgba(115, 229, 179, .4) !important; color: #73e5b3 !important; }
+.wrap .pill.bad { border-color: rgba(255, 130, 145, .4) !important; color: #ff8291 !important; }
+.wrap table.voc { border-color: #26374c !important; background: #101a2a !important; }
+.wrap table.voc th { border-color: #26374c !important; background: #142a3b !important; color: #b6c8dc !important; }
+.wrap table.voc td { border-color: #1b2a3d !important; }
+.wrap .revision-hub-link { margin: 0 0 16px; }
+
+/* Systems and networks dashboard */
+.app { background: radial-gradient(ellipse at 72% -10%, rgba(30, 75, 110, .25), transparent 48%) !important; }
+.side { background: rgba(8, 13, 24, .88) !important; border-color: #26374c !important; }
+.brand { color: #e8f2ff !important; }
+.nav a.on, .nav a:hover { background: #101a2a !important; box-shadow: 0 0 0 1px #26374c !important; }
+.card, .ch, .feed, .opt { border-color: #26374c !important; background-color: #101a2a !important; color: #e8f2ff !important; }
+.btn { border-radius: 11px !important; background: #5de1ff !important; color: #07111d !important; }
+.btn.ghost { background: transparent !important; color: #e8f2ff !important; box-shadow: inset 0 0 0 1px #31475f !important; }
+.tabs { border-color: #26374c !important; }
+.tabs button.on { border-color: #5de1ff !important; }
+.flash { border-color: #26374c !important; background: linear-gradient(145deg, #142238, #0d1726) !important; border-radius: 18px !important; }
+input.search, .ipin { border-color: #31475f !important; background: #0a1220 !important; color: #e8f2ff !important; }
+.side .nav .revision-hub-link { margin: 0 0 8px; }
+@media (max-width: 820px) {
+  .side .nav { overflow-x: auto; justify-content: flex-start !important; }
+  .side .nav a { flex: 0 0 auto; white-space: nowrap; }
+  .side .nav .revision-hub-link { margin: 0; padding: 6px 9px !important; font-size: 11px !important; }
+}
+
+/* Arithmetic and algorithms sheet */
+body.algorithm-sheet { background-image: radial-gradient(ellipse at 50% 0, rgba(30, 75, 110, .26), transparent 58%) !important; }
+body.algorithm-sheet > header.top {
+  background: linear-gradient(120deg, #10243a, #101a2a 64%, #13283a) !important;
+  border-bottom: 1px solid #26374c;
+}
+body.algorithm-sheet > header.top h1 { color: #e8f2ff !important; }
+body.algorithm-sheet main { max-width: 980px !important; }
+body.algorithm-sheet .card, body.algorithm-sheet details.exo {
+  border-color: #26374c !important;
+  border-radius: 16px !important;
+  background: #101a2a !important;
+}
+body.algorithm-sheet nav.sommaire { border-color: #26374c !important; border-radius: 16px !important; background: #101a2a !important; }
+body.algorithm-sheet .rule { border-left-color: #5de1ff !important; background: #142a3b !important; }
+body.algorithm-sheet .piege { border-left-color: #ffc96b !important; background: #2a251b !important; }
+body.algorithm-sheet pre { border-color: #26374c !important; border-radius: 12px !important; background: #0a1220 !important; }
+body.algorithm-sheet .trace-table th { background: #142a3b !important; }
+body.algorithm-sheet .revision-hub-link { margin-bottom: 14px; }
+
+/* Irregular verbs trainer (Tailwind utility classes are intentionally scoped). */
+body.bg-slate-50 { background-color: #080d18 !important; color: #e8f2ff !important; }
+body.bg-slate-50 header.bg-white\/90 { background: rgba(8, 13, 24, .92) !important; border-color: #26374c !important; }
+body.bg-slate-50 .bg-white { background-color: #101a2a !important; }
+body.bg-slate-50 .bg-slate-50, body.bg-slate-50 .bg-slate-100 { background-color: #0d1726 !important; }
+body.bg-slate-50 .border-slate-100, body.bg-slate-50 .border-slate-200, body.bg-slate-50 .border-slate-300 { border-color: #26374c !important; }
+body.bg-slate-50 .text-slate-900, body.bg-slate-50 .text-slate-800 { color: #e8f2ff !important; }
+body.bg-slate-50 .text-slate-700, body.bg-slate-50 .text-slate-600, body.bg-slate-50 .text-slate-500 { color: #a5b7cd !important; }
+body.bg-slate-50 .text-indigo-600 { color: #5de1ff !important; }
+body.bg-slate-50 .bg-indigo-600 { background-color: #147d9a !important; }
+body.bg-slate-50 .revision-hub-link { margin: 0; padding: 6px 9px !important; font-size: 10px !important; }
